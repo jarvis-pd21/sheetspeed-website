@@ -48,6 +48,9 @@ jobs:
           test -f _site/not-sheetspeed-com.html
           test -f _site/.nojekyll
           test -f _site/index.html
+          test -f _site/security.txt
+          test -f _site/.well-known/security.txt
+          cmp _site/security.txt _site/.well-known/security.txt
           ls -la _site | head -40
 
       - name: Upload Pages artifact
