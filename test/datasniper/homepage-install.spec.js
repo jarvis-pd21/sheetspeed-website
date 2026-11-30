@@ -55,7 +55,7 @@ test("header and hero install menus list DataSniper", async ({ page }) => {
 
 test("header menu stays on screen at 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/pricing.html");
+  await page.goto("/features.html");
   const headerBtn = page.locator("header button.x-cta");
   await expect(headerBtn).toHaveText("Install now");
   await headerBtn.click();

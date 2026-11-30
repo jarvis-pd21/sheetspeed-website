@@ -60,7 +60,7 @@ a { color:#1a1a1a; }
 </style>
 </head>
 <body>
-<header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/pricing.html">Pricing</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
+<header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
 <main class="page legal-doc"><h1>Security overview (no SOC 2)</h1>
 <p><strong>One page for a security reviewer.</strong> SheetSpeed is a Chrome extension operated by Philip Dressler, doing business as Dressler Labs. Contact: jarvis@agi-jarvis.com. This page covers version 0.4.6 r65, the live Chrome Web Store version published 2026-11-19.</p>
 <h2>What we do not have</h2>
@@ -69,10 +69,10 @@ a { color:#1a1a1a; }
 <ul>
 <li><strong>Spreadsheet, Doc and Slide content never reaches a SheetSpeed server.</strong> Dressler Labs does not receive the user’s Google access token. That is the main control.</li>
 <li><strong>Core needs no Google API access.</strong> Shortcuts and key tips run on the open Google page in the browser.</li>
-<li><strong>Pro, after user consent, calls Google APIs from the browser only</strong> (<code>sheets.googleapis.com</code>; Refresh from Sheets also uses Slides and Drive v3). Chrome holds the OAuth token.</li>
+<li><strong>Optional Google-connected tools, after user consent, call Google APIs from the browser only</strong> (<code>sheets.googleapis.com</code>; Refresh from Sheets also uses Slides and Drive v3). Chrome holds the OAuth token.</li>
 <li><strong>No <code>&lt;all_urls&gt;</code>.</strong> Content scripts are limited to Google Sheets, Docs and Slides document and create URLs. The Store package does not include remote code and does not include page-content analytics.</li>
 <li><strong>Manifest V3</strong> with <code>script-src 'self'</code> in the extension CSP.</li>
-<li><strong>Required permissions</strong> are <code>storage</code>, <code>activeTab</code>, and <code>identity</code> only. There is no <code>host_permissions</code> list and no local-companion permission. The four Google API hosts are optional and are not granted until a tool needs them. The 0.4.6 Store package does not include ExtensionPay.</li>
+<li><strong>Required permissions</strong> are <code>storage</code>, <code>activeTab</code>, and <code>identity</code> only. There is no <code>host_permissions</code> list and no local-companion permission. The four Google API hosts are optional and are not granted until a tool needs them. The 0.4.6 Store package does not include a checkout library.</li>
 <li><strong>Public documents:</strong> Privacy, Terms, a DPA and a subprocessor list, with a 72-hour notice target for a personal-data breach of data Dressler Labs actually holds.</li>
 <li><strong>Admin rollback:</strong> allow, block, or force-install on a small OU first (Store ID <code>ljlmgielacploapelnjhodicgbjipcaa</code>). Uninstall deletes extension storage on that Chrome profile. There is no vendor copy of workbooks to delete.</li>
 <li><strong>Operator access:</strong> a sole proprietor; no employees with access to customer spreadsheet content, because that content is not hosted here.</li>
@@ -86,7 +86,7 @@ a { color:#1a1a1a; }
 <li>Website visits hit Cloudflare (including a Web Analytics beacon), GitHub Pages, and Google Fonts. Support mail is Google Workspace.</li>
 </ul>
 <h2>How to review</h2>
-<p>Start at the trust hub, then the IT FAQ, permission inventory, data map, Workspace admin guide, and the legal pages. Questionnaires are answered on request from the same facts. Do not treat this overview as a certification.</p><p class="prepared">Last updated 19 November 2026.</p></main>
-<footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/pricing.html">Pricing</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
+<p>Start at the trust hub, then the IT FAQ, permission inventory, data map, Workspace admin guide, and the legal pages. Questionnaires are answered on request from the same facts. Do not treat this overview as a certification.</p><p class="prepared">Last updated 30 November 2026.</p></main>
+<footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
 
 </body></html>

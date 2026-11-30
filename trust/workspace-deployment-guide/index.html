@@ -60,7 +60,7 @@ a { color:#1a1a1a; }
 </style>
 </head>
 <body>
-<header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/pricing.html">Pricing</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
+<header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
 <main class="page legal-doc"><h1>SheetSpeed workspace deployment guide</h1>
 <p><strong>Forward this as-is to the Workspace or Chrome admin.</strong> Step-by-step rollout. Store ID: <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</p>
 <p><strong>Recommended path.</strong> Pilot one organizational unit with <strong>Allow install</strong> or <strong>Force install</strong>. Verify shortcuts, consent denial, and (if you will permit it) Refresh from Sheets. Then widen the OU. Keep a documented rollback (set <strong>Block</strong>, or remove Force install).</p>
@@ -152,7 +152,7 @@ a { color:#1a1a1a; }
   "slidesLinkShare": false,
   "settingsSync": false
 }</pre>
-<p>Leave a key out to keep the default. Set <code>googleApiTools</code> to <code>false</code> only if the OU must not use Pro API tools.</p>
+<p>Leave a key out to keep the default. Set <code>googleApiTools</code> to <code>false</code> only if the OU must not use Google API tools.</p>
 <p>On managed Windows, Mac or Linux browsers, the same values can be set under Chrome’s <code>3rdparty</code> extension policy:</p>
 <pre>{
   "3rdparty": {
@@ -172,8 +172,8 @@ a { color:#1a1a1a; }
   }
 }</pre>
 <p>Force-install grants the required Chrome permissions (<code>storage</code>, <code>activeTab</code>, <code>identity</code>). It does not grant the optional Google API hosts. Those are still requested when a tool needs them, unless <code>googleApiTools</code> is <code>false</code>. After you save a policy, open <code>chrome://policy</code> on a test device and reload policies. Add <code>"toolbar_pin": "force_pinned"</code> to the <code>ExtensionSettings</code> block only if you want the icon pinned on managed Windows, Mac or Linux browsers.</p>
-<h2>5. Trust the OAuth app (Pro tools only)</h2>
-<p>Core shortcuts do <strong>not</strong> need this. Do it if the pilot will use Pro tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).</p>
+<h2>5. Trust the OAuth app (optional Google-connected tools only)</h2>
+<p>Core shortcuts do <strong>not</strong> need this. Do it if the pilot will use optional Google-connected tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).</p>
 <p><strong>Client ID:</strong> <code>289674995985-nel531mer5peurv6dt7e156tl79pj25p.apps.googleusercontent.com</code></p>
 <p><strong>Scopes to allow, and no others:</strong></p>
 <ul>
@@ -198,8 +198,8 @@ a { color:#1a1a1a; }
 <ul>
 <li>[ ] Extension ID in <code>chrome://extensions</code> is <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</li>
 <li>[ ] A Core shortcut works without connecting Google (for example an Alt sequence or command search).</li>
-<li>[ ] Denying the Google consent screen leaves Core working and Pro tools blocked.</li>
-<li>[ ] After consent, one Pro tool works on the test sheet, then Disconnect and revoke at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+<li>[ ] Denying the Google consent screen leaves Core working and optional Google-connected tools blocked.</li>
+<li>[ ] After consent, one optional Google-connected tool works on the test sheet, then Disconnect and revoke at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 <li>[ ] If Refresh from Sheets is in scope, a tester must opt in, then test it once and confirm the temporary Drive file is deleted. If it is out of scope, set <code>slidesLinkShare</code> to <code>false</code> and confirm the command cannot be turned on.</li>
 <li>[ ] If you set a managed policy, open <code>chrome://policy</code> and confirm the SheetSpeed keys.</li>
 <li>[ ] Clear local undo history in Settings, then uninstall or Block on a test account and confirm the extension is gone.</li>
@@ -210,10 +210,10 @@ a { color:#1a1a1a; }
 <ol>
 <li>In <strong>Users &amp; browsers</strong>, select the OU, set SheetSpeed to <strong>Block</strong>, or remove <strong>Force install</strong>, and Save. Google states that dropping force-install removes the item from the user’s machine.</li>
 <li>Ask users who connected Google to revoke SheetSpeed at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-<li>If you configured API controls, set the OAuth app to <strong>Blocked</strong> for that OU, or unconfigure it, so Pro tokens cannot be reused.</li>
+<li>If you configured API controls, set the OAuth app to <strong>Blocked</strong> for that OU, or unconfigure it, so Google access tokens cannot be reused.</li>
 <li>Optional: testers inspect Drive for leftover temporary PNGs.</li>
 </ol>
-<p><strong>Support:</strong> jarvis@agi-jarvis.com</p><p class="prepared">Last updated 19 November 2026.</p></main>
-<footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/pricing.html">Pricing</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
+<p><strong>Support:</strong> jarvis@agi-jarvis.com</p><p class="prepared">Last updated 30 November 2026.</p></main>
+<footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
 
 </body></html>

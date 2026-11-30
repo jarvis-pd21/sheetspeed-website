@@ -11,7 +11,7 @@ Email **jarvis@agi-jarvis.com** with the subject **SheetSpeed vendor forms** and
 - A bank or ACH form
 - A countersigned DPA (the standard DPA is already at https://sheetspeed.agi-jarvis.com/dpa/; a signed PDF is available on request)
 
-Include the customer’s legal name, a billing contact, and any vendor-portal instructions.
+Include the customer’s legal name, an accounts contact, and any vendor-portal instructions.
 
 ## What happens next
 

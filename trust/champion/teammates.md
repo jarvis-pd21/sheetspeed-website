@@ -7,7 +7,7 @@
 1. Your admin may allow the extension, or you may install **SheetSpeed** from the Chrome Web Store (ID `ljlmgielacploapelnjhodicgbjipcaa`). Use only the Store listing your admin named.
 2. Open an existing Google Sheet, Doc or Slide — there is no new file type.
 3. Try a familiar Excel-style shortcut, or hold Alt (Option on a Mac) to see key tips. Core shortcuts do not ask you to connect Google.
-4. Some optional tools (the Pro set) will ask for Google permission if you use them. You can decline and keep using Core.
+4. Some optional tools (the optional Google-connected set) will ask for Google permission if you use them. You can decline and keep using Core.
 5. If something gets in the way, tell [champion] rather than struggling through the pilot in silence.
 
 Product walkthroughs live on the SheetSpeed site: https://sheetspeed.agi-jarvis.com/
@@ -18,8 +18,8 @@ Product walkthroughs live on the SheetSpeed site: https://sheetspeed.agi-jarvis.
 
 **Will it see my email or my other tabs?** Content scripts run only on Google Sheets, Docs and Slides document pages, not on your other sites. It is not a keylogger.
 
-**Does my spreadsheet go to SheetSpeed?** No. Content stays in Google. Optional Pro tools talk to Google from your browser after you consent.
+**Does my spreadsheet go to SheetSpeed?** No. Content stays in Google. Optional Google-connected tools talk to Google from your browser after you consent.
 
 **What if I do not want it?** If it was not force-installed, remove it from `chrome://extensions`. If it was force-installed, ask your admin. You can also revoke Google access at https://myaccount.google.com/permissions.
 
-**Is this permanent?** No. The team has a go/no-go date. This is a trial against written criteria.
+**Is this permanent?** No. The team has a go/no-go date. This is a time-boxed pilot against written criteria.

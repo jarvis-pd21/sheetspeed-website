@@ -919,91 +919,6 @@ section {
   color: var(--mint);
 }
 
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.price-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 1.5rem 1.35rem;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 8px 28px rgba(11, 18, 18, 0.05);
-}
-
-.price-card.featured {
-  border-color: var(--mint);
-  position: relative;
-}
-
-.price-card .badge {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--panel);
-  color: var(--mint-soft);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-}
-
-.price-card h2,
-.price-card h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--panel);
-}
-
-.price-card .tagline {
-  margin: 0.25rem 0 0.9rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.price-card .amount {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.75rem;
-  margin-bottom: 1rem;
-}
-
-.price-card ul {
-  margin: 0 0 1.4rem;
-  padding: 0;
-  list-style: none;
-  flex: 1;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.price-card li {
-  font-size: 0.9rem;
-  padding-left: 1.15rem;
-  position: relative;
-}
-
-.price-card li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--panel);
-  font-weight: 700;
-  font-size: 0.8rem;
-}
-
-.price-card .btn {
-  width: 100%;
-}
-
 .page-hero {
   padding: 3rem 0 1.5rem;
   text-align: center;
@@ -1310,7 +1225,6 @@ section {
 
   .hero-grid,
   .feature-grid,
-  .pricing-grid,
   .plus-block {
     grid-template-columns: minmax(0, 1fr);
   }

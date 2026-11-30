@@ -41,9 +41,9 @@ Shared document. Short rows, not a narrative. Fill names and dates before day on
 
 | Step | Owner | Date | Done? |
 | --- | --- | --- | --- |
-| Commercial next step drafted (even if the answer may be “stay on free Core / wait for billing”) | Both | before go/no-go | |
+| Rollout decision drafted (keep SheetSpeed, leave it optional, or uninstall) | Both | before go/no-go | |
 | Formal go/no-go against the written criteria | Economic buyer | | |
-| If go: rollout plan and (when billing is open) commercial terms | Both | | |
+| If go: rollout plan | Both | | |
 | If no-go or pause: rollback (Block / remove force-install) and note why | IT + champion | | |
 
 ## Stall red flags

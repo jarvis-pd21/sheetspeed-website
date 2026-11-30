@@ -60,7 +60,7 @@ In the Google Admin console, open the SheetSpeed item under **Devices > Chrome >
 }
 ```
 
-Leave a key out to keep the default. Set `googleApiTools` to `false` only if the OU must not use Pro API tools.
+Leave a key out to keep the default. Set `googleApiTools` to `false` only if the OU must not use Google API tools.
 
 On managed Windows, Mac or Linux browsers, the same values can be set under Chrome’s `3rdparty` extension policy:
 
@@ -90,9 +90,9 @@ To force-install the extension (in addition to the Admin console installation po
 
 Force-install grants the required Chrome permissions (`storage`, `activeTab`, `identity`). It does not grant the optional Google API hosts. Those are still requested when a tool needs them, unless `googleApiTools` is `false`. After you save a policy, open `chrome://policy` on a test device and reload policies. Add `"toolbar_pin": "force_pinned"` to the `ExtensionSettings` block only if you want the icon pinned on managed Windows, Mac or Linux browsers.
 
-## 5. Trust the OAuth app (Pro tools only)
+## 5. Trust the OAuth app (optional Google-connected tools only)
 
-Core shortcuts do **not** need this. Do it if the pilot will use Pro tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).
+Core shortcuts do **not** need this. Do it if the pilot will use optional Google-connected tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).
 
 **Client ID:** `289674995985-nel531mer5peurv6dt7e156tl79pj25p.apps.googleusercontent.com`
 
@@ -123,8 +123,8 @@ On a **non-confidential** test spreadsheet, in a managed Chrome profile:
 
 - [ ] Extension ID in `chrome://extensions` is `ljlmgielacploapelnjhodicgbjipcaa`.
 - [ ] A Core shortcut works without connecting Google (for example an Alt sequence or command search).
-- [ ] Denying the Google consent screen leaves Core working and Pro tools blocked.
-- [ ] After consent, one Pro tool works on the test sheet, then Disconnect and revoke at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+- [ ] Denying the Google consent screen leaves Core working and optional Google-connected tools blocked.
+- [ ] After consent, one optional Google-connected tool works on the test sheet, then Disconnect and revoke at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 - [ ] If Refresh from Sheets is in scope, a tester must opt in, then test it once and confirm the temporary Drive file is deleted. If it is out of scope, set `slidesLinkShare` to `false` and confirm the command cannot be turned on.
 - [ ] If you set a managed policy, open `chrome://policy` and confirm the SheetSpeed keys.
 - [ ] Clear local undo history in Settings, then uninstall or Block on a test account and confirm the extension is gone.
@@ -137,9 +137,9 @@ After the pilot check-in, apply the same installation policy to parent or siblin
 
 1. In **Users & browsers**, select the OU, set SheetSpeed to **Block**, or remove **Force install**, and Save. Google states that dropping force-install removes the item from the user’s machine.
 2. Ask users who connected Google to revoke SheetSpeed at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
-3. If you configured API controls, set the OAuth app to **Blocked** for that OU, or unconfigure it, so Pro tokens cannot be reused.
+3. If you configured API controls, set the OAuth app to **Blocked** for that OU, or unconfigure it, so Google access tokens cannot be reused.
 4. Optional: testers inspect Drive for leftover temporary PNGs.
 
 **Support:** jarvis@agi-jarvis.com
 
-Last updated 19 November 2026.
+Last updated 30 November 2026.
