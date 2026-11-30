@@ -4,7 +4,7 @@
 
 ## Scope
 
-Dressler Labs does not host spreadsheet, Doc or Slide content. A “personal-data breach” here means unauthorized access to or loss of personal data **we actually hold** — for example, support email, billing identity once payment is on, or website analytics identifiers — not a leak of a workbook that never left Google and the user’s browser.
+Dressler Labs does not host spreadsheet, Doc or Slide content. A “personal-data breach” here means unauthorized access to or loss of personal data **we actually hold** — for example, support email or website analytics identifiers — not a leak of a workbook that never left Google and the user’s browser.
 
 We cannot detect or notify you about a compromise of your Google account, your Chrome profile, or Google’s APIs. Those are Google’s and your processes.
 

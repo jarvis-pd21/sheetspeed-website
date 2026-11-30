@@ -10,10 +10,10 @@ We do **not** have a SOC 2 report. We also do not have ISO 27001, a third-party 
 
 - **Spreadsheet, Doc and Slide content never reaches a SheetSpeed server.** Dressler Labs does not receive the user’s Google access token. That is the main control.
 - **Core needs no Google API access.** Shortcuts and key tips run on the open Google page in the browser.
-- **Pro, after user consent, calls Google APIs from the browser only** (`sheets.googleapis.com`; Refresh from Sheets also uses Slides and Drive v3). Chrome holds the OAuth token.
+- **Optional Google-connected tools, after user consent, call Google APIs from the browser only** (`sheets.googleapis.com`; Refresh from Sheets also uses Slides and Drive v3). Chrome holds the OAuth token.
 - **No `<all_urls>`.** Content scripts are limited to Google Sheets, Docs and Slides document and create URLs. The Store package does not include remote code and does not include page-content analytics.
 - **Manifest V3** with `script-src 'self'` in the extension CSP.
-- **Required permissions** are `storage`, `activeTab`, and `identity` only. There is no `host_permissions` list and no local-companion permission. The four Google API hosts are optional and are not granted until a tool needs them. The 0.4.6 Store package does not include ExtensionPay.
+- **Required permissions** are `storage`, `activeTab`, and `identity` only. There is no `host_permissions` list and no local-companion permission. The four Google API hosts are optional and are not granted until a tool needs them. The 0.4.6 Store package does not include a checkout library.
 - **Public documents:** Privacy, Terms, a DPA and a subprocessor list, with a 72-hour notice target for a personal-data breach of data Dressler Labs actually holds.
 - **Admin rollback:** allow, block, or force-install on a small OU first (Store ID `ljlmgielacploapelnjhodicgbjipcaa`). Uninstall deletes extension storage on that Chrome profile. There is no vendor copy of workbooks to delete.
 - **Operator access:** a sole proprietor; no employees with access to customer spreadsheet content, because that content is not hosted here.
@@ -30,4 +30,4 @@ We do **not** have a SOC 2 report. We also do not have ISO 27001, a third-party 
 
 Start at the trust hub, then the IT FAQ, permission inventory, data map, Workspace admin guide, and the legal pages. Questionnaires are answered on request from the same facts. Do not treat this overview as a certification.
 
-Last updated 19 November 2026.
+Last updated 30 November 2026.

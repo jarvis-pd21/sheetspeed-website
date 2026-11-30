@@ -60,12 +60,12 @@ a { color:#1a1a1a; }
 </style>
 </head>
 <body>
-<header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/pricing.html">Pricing</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
+<header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
 <main class="page legal-doc"><h1>SheetSpeed IT FAQ</h1>
 <p><strong>Forward this as-is to IT or security.</strong> About 3–4 minutes. Chrome Web Store ID: <code>ljlmgielacploapelnjhodicgbjipcaa</code>. Evidence is the live Chrome Web Store package 0.4.6 r65, published 2026-11-19 (SHA-256 <code>6f24355f5201f6148045847fb53fc68772523068285911fee5c65837aef8138a</code>; main at <code>c72ec7e</code>), plus the public legal pages.</p>
-<p><strong>Bottom line.</strong> SheetSpeed is a Manifest V3 Chrome extension. It has no SheetSpeed-operated server for spreadsheet or document content. Pro tools talk to Google APIs from the user’s browser, only after the user consents.</p>
+<p><strong>Bottom line.</strong> SheetSpeed is a Manifest V3 Chrome extension. It has no SheetSpeed-operated server for spreadsheet or document content. optional Google-connected tools talk to Google APIs from the user’s browser, only after the user consents.</p>
 <h2>Permissions in the 0.4.6 Store package</h2>
-<p>Required permissions are granted at install. There is no <code>host_permissions</code> list and no local-companion permission. The extension has no host access by default. Google API hosts are optional and are requested only when a tool needs them. The 0.4.6 Store package does not include ExtensionPay. Review the Store zip, not only the source tree.</p>
+<p>Required permissions are granted at install. There is no <code>host_permissions</code> list and no local-companion permission. The extension has no host access by default. Google API hosts are optional and are requested only when a tool needs them. The 0.4.6 Store package does not include a checkout library. Review the Store zip, not only the source tree.</p>
 <p><strong>Required</strong> (<code>permissions</code>):</p>
 <table>
 <thead>
@@ -77,7 +77,7 @@ a { color:#1a1a1a; }
 <tbody>
 <tr>
 <td><code>storage</code></td>
-<td>Shortcut settings, enabled state, and Pro undo/recovery records on the device. A license cache is added only once billing opens.</td>
+<td>Shortcut settings, enabled state, and Undo/recovery records on the device. There is no separate license record.</td>
 </tr>
 <tr>
 <td><code>activeTab</code></td>
@@ -85,7 +85,7 @@ a { color:#1a1a1a; }
 </tr>
 <tr>
 <td><code>identity</code></td>
-<td>Ask Chrome for a Google access token, after the user approves the consent screen, so Pro tools can call Google APIs. Granted at install; Google is not connected until the user consents.</td>
+<td>Ask Chrome for a Google access token, after the user approves the consent screen, so optional Google-connected tools can call Google APIs. Granted at install; Google is not connected until the user consents.</td>
 </tr>
 </tbody>
 </table>
@@ -100,7 +100,7 @@ a { color:#1a1a1a; }
 <tbody>
 <tr>
 <td><code>https://sheets.googleapis.com/*</code></td>
-<td>Pro tools read and write the spreadsheet the user is working in, through the Google Sheets API.</td>
+<td>optional Google-connected tools read and write the spreadsheet the user is working in, through the Google Sheets API.</td>
 </tr>
 <tr>
 <td><code>https://slides.googleapis.com/*</code></td>
@@ -113,30 +113,30 @@ a { color:#1a1a1a; }
 </tbody>
 </table>
 <p>Content scripts run on Google Sheets, Docs and Slides document and create URLs (shortcuts, key tips and the panel). Docs are local only: no Docs API, no document text sent. That is not a host permission and it does not allow Google API calls.</p>
-<p><strong>Not in the 0.4.6 package:</strong> a local companion app, and ExtensionPay (no <code>extensionpay.com</code> content script and no ExtPay library). ExtensionPay would return only when billing opens, after advance notice under the DPA’s 30-day objection window.</p>
+<p><strong>Not in the 0.4.6 package:</strong> a local companion app.</p>
 <h2>Managed policies</h2>
 <p>Admins can set three boolean keys in the Google Admin console (<strong>Policy for extensions</strong>) or in Chrome’s <code>3rdparty</code> policy: <code>slidesLinkShare</code>, <code>settingsSync</code>, and <code>googleApiTools</code>. A missing key leaves the default. <code>false</code> forces the feature off. Refresh from Sheets and settings sync are off until the user opts in. See the <a href="https://sheetspeed.agi-jarvis.com/trust/workspace-deployment-guide/">Workspace admin guide</a> for sample JSON, including a force-install <code>ExtensionSettings</code> block for ID <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</p>
 <h2>Data flow</h2>
 <ol>
 <li><strong>Core shortcuts:</strong> keyboard → extension on the Google page → Google’s existing document controls. Nothing goes to a SheetSpeed server.</li>
-<li><strong>Pro tools (after Connect Google):</strong> browser → Google Sheets, Slides or Drive APIs → the user’s Google files. The token stays in Chrome. Dressler Labs does not receive the token or the file contents.</li>
-<li><strong>Local records:</strong> settings and, for Pro edits, undo/recovery snapshots → <code>chrome.storage.local</code> on the device. Optional settings sync uses the user’s Chrome profile, not a SheetSpeed account.</li>
+<li><strong>optional Google-connected tools (after Connect Google):</strong> browser → Google Sheets, Slides or Drive APIs → the user’s Google files. The token stays in Chrome. Dressler Labs does not receive the token or the file contents.</li>
+<li><strong>Local records:</strong> settings and, for edits from optional Google-connected tools, undo/recovery snapshots → <code>chrome.storage.local</code> on the device. Optional settings sync uses the user’s Chrome profile, not a SheetSpeed account.</li>
 <li><strong>Website and support:</strong> visits to https://sheetspeed.agi-jarvis.com go through Cloudflare to GitHub Pages, and load Google Fonts; support email goes to jarvis@agi-jarvis.com on Google Workspace. Separate from workbook processing.</li>
 </ol>
 <p><strong>Refresh from Sheets caveat.</strong> The command is off by default. The user must opt in, and an administrator can force it off with <code>slidesLinkShare: false</code>. Google Slides can only replace an image from a URL, so when the command runs, SheetSpeed briefly link-shares a temporary PNG (<code>anyone with the link</code>, discovery off) in the user’s Drive, then tries to unshare and delete it. Cleanup can fail if the browser closes mid-way. Where link sharing is prohibited, set the policy to <code>false</code>.</p>
-<h2>OAuth (Pro only, consent-based)</h2>
+<h2>OAuth (optional Google connection)</h2>
 <ul>
 <li><strong>Nothing connects</strong> until the user approves Google’s consent screen.</li>
 <li><strong>Client ID:</strong> <code>289674995985-nel531mer5peurv6dt7e156tl79pj25p.apps.googleusercontent.com</code></li>
 <li><strong>Scopes, in two steps:</strong></li>
-<li>On Connect for Pro tools: <code>https://www.googleapis.com/auth/spreadsheets</code></li>
+<li>On Connect for optional Google-connected tools: <code>https://www.googleapis.com/auth/spreadsheets</code></li>
 <li>Only the first time the user runs Refresh from Sheets: also <code>https://www.googleapis.com/auth/presentations</code> and <code>https://www.googleapis.com/auth/drive.file</code> (files the app created, not full Drive)</li>
 <li>Google’s Sheets and Slides grants can be <strong>broader than the one open file</strong>. SheetSpeed’s commands target the open file (or the source spreadsheet stamped on a refreshed image).</li>
 <li>The app may still show Google’s <strong>unverified app</strong> notice while Google verification is pending.</li>
 <li>Users can disconnect in SheetSpeed Settings and revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 </ul>
 <h2>Subprocessors (what Dressler Labs actually uses)</h2>
-<p>Listed at https://sheetspeed.agi-jarvis.com/subprocessors/: Google (Chrome Web Store, Google APIs for Pro, Fonts, Workspace mail), GitHub Pages, Cloudflare (including Web Analytics on the website). <strong>ExtensionPay is not a current subprocessor.</strong> It would return when billing opens, after advance notice under the DPA’s 30-day objection window. Stripe would be added under the same notice. Neither is contacted during early access.</p>
+<p>Listed at https://sheetspeed.agi-jarvis.com/subprocessors/: Google (Chrome Web Store, Google APIs, Fonts, Workspace mail), GitHub Pages, Cloudflare (including Web Analytics on the website). <strong>No checkout vendor is a current subprocessor.</strong> SheetSpeed is free.</p>
 <p>Spreadsheet content is not processed by Dressler Labs.</p>
 <h2>Allow, force-install, or block (Google Admin)</h2>
 <p>Cite: <a href="https://support.google.com/chrome/a/answer/6177431">Allow or block apps and extensions</a> and <a href="https://support.google.com/chrome/a/answer/6306504">Automatically install apps and extensions</a>.</p>
@@ -178,7 +178,7 @@ a { color:#1a1a1a; }
 <td>Nowhere off the device, except the document already lives in Google.</td>
 </tr>
 <tr>
-<td>Pro tool reads and writes, after consent</td>
+<td>optional Google-connected tool reads and writes, after consent</td>
 <td>Yes, to <strong>Google only</strong>, from the browser.</td>
 <td><code>sheets.googleapis.com</code>, and for Refresh from Sheets also <code>slides.googleapis.com</code> and Drive v3.</td>
 </tr>
@@ -198,9 +198,9 @@ a { color:#1a1a1a; }
 <td>Cloudflare, GitHub Pages, Google Fonts, Cloudflare Web Analytics. No spreadsheet content.</td>
 </tr>
 <tr>
-<td>License or payment data</td>
-<td>Not during early access. The 0.4.6 Store package does not include ExtensionPay.</td>
-<td>ExtensionPay is not a current subprocessor. It would return, with Stripe, only after billing opens and after the DPA’s 30-day notice.</td>
+<td>Checkout data</td>
+<td>Not collected. SheetSpeed is free.</td>
+<td>No checkout vendor is a current subprocessor. SheetSpeed is free.</td>
 </tr>
 </tbody>
 </table>
@@ -220,7 +220,7 @@ a { color:#1a1a1a; }
 <p>This is a real gap for some reviews. A contractual commitment would be a separate [DECISION] for the operator, not something this pack invents.</p>
 <h2>What we do not claim</h2>
 <p>No SOC 2, ISO 27001, penetration-test report, formal bug bounty, SSO/SCIM, or data-residency commitment. A standard <a href="https://sheetspeed.agi-jarvis.com/dpa/">DPA</a> is offered. Personal-data breaches for data Dressler Labs actually holds are notified within 72 hours. Audits are by written questionnaire.</p>
-<p><strong>Support:</strong> jarvis@agi-jarvis.com</p><p class="prepared">Last updated 19 November 2026.</p></main>
-<footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/pricing.html">Pricing</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
+<p><strong>Support:</strong> jarvis@agi-jarvis.com</p><p class="prepared">Last updated 30 November 2026.</p></main>
+<footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
 
 </body></html>

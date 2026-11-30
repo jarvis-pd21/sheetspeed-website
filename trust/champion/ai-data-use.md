@@ -8,10 +8,10 @@ Version 0.4.6 does not include a local companion app. The package has no local-c
 
 **Core** shortcuts and key tips run locally in the browser and do not call a Google API.
 
-**Pro** tools, after the user consents, call Google APIs from the browser. That is Google’s API, not an AI service.
+**Optional Google-connected tools**, after the user consents, call Google APIs from the browser. That is Google’s API, not an AI service.
 
 **Website:** Cloudflare Web Analytics may collect ordinary site-visit metrics. It does not receive spreadsheet content.
 
 If an AI feature ships later, this statement should be rewritten before that release, not afterwards.
 
-Last updated 19 November 2026.
+Last updated 30 November 2026.
