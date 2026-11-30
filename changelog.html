@@ -32,6 +32,7 @@
  "name": "SheetSpeed Changelog",
  "url": "https://sheetspeed.agi-jarvis.com/changelog.html",
  "description": "Public product notes for SheetSpeed.",
+ "dateModified": "2026-11-30",
  "publisher": {
   "@type": "Organization",
   "name": "SheetSpeed",
@@ -40,9 +41,48 @@
  "blogPost": [
   {
    "@type": "BlogPosting",
+   "headline": "Chrome extension 0.4.7",
+   "datePublished": "2026-11-30",
+   "url": "https://sheetspeed.agi-jarvis.com/changelog.html#2026-11-30",
+   "author": {
+    "@type": "Organization",
+    "name": "SheetSpeed"
+   },
+   "dateModified": "2026-11-30",
+   "image": "https://sheetspeed.agi-jarvis.com/assets/og/changelog.png",
+   "mainEntityOfPage": "https://sheetspeed.agi-jarvis.com/changelog.html"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Chrome extension 0.4.6 (Security hardening)",
+   "datePublished": "2026-11-19",
+   "url": "https://sheetspeed.agi-jarvis.com/changelog.html#2026-11-19-security",
+   "author": {
+    "@type": "Organization",
+    "name": "SheetSpeed"
+   },
+   "dateModified": "2026-11-30",
+   "image": "https://sheetspeed.agi-jarvis.com/assets/og/changelog.png",
+   "mainEntityOfPage": "https://sheetspeed.agi-jarvis.com/changelog.html"
+  },
+  {
+   "@type": "BlogPosting",
    "headline": "SheetSpeed 0.4.6 r65 published on the Chrome Web Store",
    "datePublished": "2026-11-19",
    "url": "https://sheetspeed.agi-jarvis.com/changelog.html#2026-11-19",
+   "author": {
+    "@type": "Organization",
+    "name": "SheetSpeed"
+   },
+   "dateModified": "2026-11-30",
+   "image": "https://sheetspeed.agi-jarvis.com/assets/og/changelog.png",
+   "mainEntityOfPage": "https://sheetspeed.agi-jarvis.com/changelog.html"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Mac app 0.1.2 (Security hardening)",
+   "datePublished": "2026-10-24",
+   "url": "https://sheetspeed.agi-jarvis.com/changelog.html#2026-10-24",
    "author": {
     "@type": "Organization",
     "name": "SheetSpeed"
@@ -184,6 +224,16 @@
 
     <section>
       <div class="wrap feature-blocks">
+        <article class="feature-block" id="2026-11-30">
+          <h2>2026-11-30 — Chrome extension 0.4.7</h2>
+          <p>Cleaned up manifest summary and extension UI copy.</p>
+        </article>
+
+        <article class="feature-block" id="2026-11-19-security">
+          <h2>2026-11-19 — Chrome extension 0.4.6 (Security hardening)</h2>
+          <p>Removed unused native-messaging code and moved Google API host access (<code>sheets.googleapis.com</code>, <code>slides.googleapis.com</code>, <code>www.googleapis.com/drive/v3</code>, <code>www.googleapis.com/upload/drive/v3</code>) to <code>optional_host_permissions</code> so core shortcuts run with least-privilege permissions and API hosts are only requested on explicit user consent.</p>
+        </article>
+
         <article class="feature-block" id="2026-11-19">
           <h2>2026-11-19 — SheetSpeed 0.4.6 r65 published on the Chrome Web Store</h2>
           <p>Chrome extension version 0.4.6 r65 is the live Chrome Web Store version, published 2026-11-19. Required permissions are storage, activeTab and identity. There is no host permission list. Optional hosts are sheets.googleapis.com, slides.googleapis.com, www.googleapis.com/drive/v3 and www.googleapis.com/upload/drive/v3, requested only when a tool needs them. OAuth scopes are spreadsheets, presentations and drive.file. Managed policies slidesLinkShare and settingsSync stay off unless someone opts in, and an administrator can force them off. Administrators can disable Google API tools with googleApiTools.</p>
@@ -192,6 +242,11 @@
         <article class="feature-block" id="2026-10-25">
           <h2>2026-10-25 — DataSniper is a public page</h2>
           <p><a href="/datasniper/">DataSniper</a> snips a field on the first document and reads that same box on every file in the batch, then writes one Excel row per document. A shifted layout is followed by its label, and the preview opens on that moved region. Clear currency amounts are Excel numbers, and each cell keeps its document, page, and region in the workbook. A file that already has those links opens the task pane again. DataSniper runs in Excel on Mac, Windows, and the web. Sideload <a href="/datasniper/manifest.xml">manifest.xml</a>. Network blocks sheetspeed.agi-jarvis.com? Use the <a href="/datasniper/manifest-alt.xml">alternate manifest</a>.</p>
+        </article>
+
+        <article class="feature-block" id="2026-10-24">
+          <h2>2026-10-24 — Mac app 0.1.2 (Security hardening)</h2>
+          <p>Developer ID signed and notarized build with hardened runtime, empty entitlements, no network/telemetry code, and untrusted-keymap handling that drops AppleScript steps on load.</p>
         </article>
 
         <article class="feature-block" id="2026-10-18">
