@@ -14,10 +14,8 @@ zone_name = "agi-jarvis.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "sheetspeed-telemetry"
-# PLACEHOLDER — provision with `wrangler d1 create sheetspeed-telemetry`
-# (or the dashboard) and replace this id before the first deploy.
-# Apply schema.sql with `wrangler d1 execute sheetspeed-telemetry --remote --file=schema.sql`.
-database_id = "00000000-0000-4000-8000-000000000000"
+# Live D1 database for sheetspeed-telemetry. schema.sql is already applied.
+database_id = "b77d25cd-7e39-4bcd-9b67-19873acbfb68"
 
 # Request logging is off so raw requests and IP addresses are never logged.
 [observability]
