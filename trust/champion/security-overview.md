@@ -25,6 +25,7 @@ We do **not** have a SOC 2 report. We also do not have ISO 27001, a third-party 
 - Version 0.4.6 does not include a local companion app, and Settings does not mention a local model. Treat Store capability as **no AI**.
 - There is no published change-of-control clause and no source-code escrow.
 - Website visits hit Cloudflare (including a Web Analytics beacon), GitHub Pages, and Google Fonts. Support mail is Google Workspace.
+- Chrome extension 0.4.8 can send anonymous product telemetry to `https://sheetspeed.agi-jarvis.com/v1/telemetry` (Cloudflare Workers and D1). It is on by default. Allowlisted fields: schema version (`v`), a local random UUID (`install_id`, stored only in `chrome.storage.local` and never synced), `session_ping` or `shortcut_used`, surface (`sheets`, `docs`, or `slides`), shortcut command ID, outcome (`ok` or `fail`), OS family, extension version, and UTC date (`ts_day`). It never includes spreadsheet, document, or slide contents, URLs, document IDs, emails, accounts, or cookies. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Records are kept for 24 months. Settings has an opt-out and “Reset anonymous ID”. `telemetryEnabled: false` disables all telemetry network requests and deletes the local identifier. The request is a credential-less CORS fetch, and there is still no `host_permissions` list. Spreadsheet content still never reaches a SheetSpeed server. SheetSpeed for Excel on Mac still has no network or telemetry.
 
 ## How to review
 

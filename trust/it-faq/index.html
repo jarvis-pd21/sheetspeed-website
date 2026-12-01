@@ -63,7 +63,7 @@ a { color:#1a1a1a; }
 <header class="x-head no-print"><div class="x-head-in"><a class="x-brand" href="https://sheetspeed.agi-jarvis.com/"><img src="https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
 <main class="page legal-doc"><h1>SheetSpeed IT FAQ</h1>
 <p><strong>Forward this as-is to IT or security.</strong> About 3–4 minutes. Chrome Web Store ID: <code>ljlmgielacploapelnjhodicgbjipcaa</code>. Evidence is the live Chrome Web Store package 0.4.6 r65, published 2026-11-19 (SHA-256 <code>6f24355f5201f6148045847fb53fc68772523068285911fee5c65837aef8138a</code>; main at <code>c72ec7e</code>), plus the public legal pages.</p>
-<p><strong>Bottom line.</strong> SheetSpeed is a Manifest V3 Chrome extension. It has no SheetSpeed-operated server for spreadsheet or document content. optional Google-connected tools talk to Google APIs from the user’s browser, only after the user consents.</p>
+<p><strong>Bottom line.</strong> SheetSpeed is a Manifest V3 Chrome extension. It has no SheetSpeed-operated server for spreadsheet or document content. optional Google-connected tools talk to Google APIs from the user’s browser, only after the user consents. Chrome extension 0.4.8 can send anonymous product telemetry to <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code>. That request does not include document contents. It is on by default, with a Settings opt-out, and an administrator can set <code>telemetryEnabled</code> to <code>false</code>.</p>
 <h2>Permissions in the 0.4.6 Store package</h2>
 <p>Required permissions are granted at install. There is no <code>host_permissions</code> list and no local-companion permission. The extension has no host access by default. Google API hosts are optional and are requested only when a tool needs them. The 0.4.6 Store package does not include a checkout library. Review the Store zip, not only the source tree.</p>
 <p><strong>Required</strong> (<code>permissions</code>):</p>
@@ -115,13 +115,14 @@ a { color:#1a1a1a; }
 <p>Content scripts run on Google Sheets, Docs and Slides document and create URLs (shortcuts, key tips and the panel). Docs are local only: no Docs API, no document text sent. That is not a host permission and it does not allow Google API calls.</p>
 <p><strong>Not in the 0.4.6 package:</strong> a local companion app.</p>
 <h2>Managed policies</h2>
-<p>Admins can set three boolean keys in the Google Admin console (<strong>Policy for extensions</strong>) or in Chrome’s <code>3rdparty</code> policy: <code>slidesLinkShare</code>, <code>settingsSync</code>, and <code>googleApiTools</code>. A missing key leaves the default. <code>false</code> forces the feature off. Refresh from Sheets and settings sync are off until the user opts in. See the <a href="https://sheetspeed.agi-jarvis.com/trust/workspace-deployment-guide/">Workspace admin guide</a> for sample JSON, including a force-install <code>ExtensionSettings</code> block for ID <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</p>
+<p>Admins can set boolean keys in the Google Admin console (<strong>Policy for extensions</strong>) or in Chrome’s <code>3rdparty</code> policy: <code>slidesLinkShare</code>, <code>settingsSync</code>, <code>googleApiTools</code>, and, in Chrome extension 0.4.8, <code>telemetryEnabled</code>. A missing key leaves the default. <code>false</code> forces the feature off. Refresh from Sheets and settings sync are off until the user opts in. Telemetry is on until the user opts out or <code>telemetryEnabled</code> is <code>false</code>. Setting <code>telemetryEnabled</code> to <code>false</code> disables all telemetry network requests and deletes the local identifier. See the <a href="https://sheetspeed.agi-jarvis.com/trust/workspace-deployment-guide/">Workspace admin guide</a> for sample JSON, including a force-install <code>ExtensionSettings</code> block for ID <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</p>
 <h2>Data flow</h2>
 <ol>
-<li><strong>Core shortcuts:</strong> keyboard → extension on the Google page → Google’s existing document controls. Nothing goes to a SheetSpeed server.</li>
+<li><strong>Core shortcuts:</strong> keyboard → extension on the Google page → Google’s existing document controls. Document contents do not go to a SheetSpeed server.</li>
 <li><strong>optional Google-connected tools (after Connect Google):</strong> browser → Google Sheets, Slides or Drive APIs → the user’s Google files. The token stays in Chrome. Dressler Labs does not receive the token or the file contents.</li>
 <li><strong>Local records:</strong> settings and, for edits from optional Google-connected tools, undo/recovery snapshots → <code>chrome.storage.local</code> on the device. Optional settings sync uses the user’s Chrome profile, not a SheetSpeed account.</li>
 <li><strong>Website and support:</strong> visits to https://sheetspeed.agi-jarvis.com go through Cloudflare to GitHub Pages, and load Google Fonts; support email goes to jarvis@agi-jarvis.com on Google Workspace. Separate from workbook processing.</li>
+<li><strong>Anonymous product telemetry (Chrome extension 0.4.8, on by default):</strong> background service worker → <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code>. Allowlisted fields only: schema version, local random install ID (stored only in <code>chrome.storage.local</code>, never synced), <code>session_ping</code> or <code>shortcut_used</code>, surface (<code>sheets</code>, <code>docs</code>, or <code>slides</code>), shortcut command ID, outcome (<code>ok</code> or <code>fail</code>), OS family, extension version, and UTC date. Not document contents, URLs, document IDs, emails, accounts, or cookies. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Kept for 24 months. Settings opt-out and “Reset anonymous ID”. <code>telemetryEnabled: false</code> disables all telemetry network requests and deletes the local identifier. Credential-less CORS fetch. No <code>host_permissions</code> list.</li>
 </ol>
 <p><strong>Refresh from Sheets caveat.</strong> The command is off by default. The user must opt in, and an administrator can force it off with <code>slidesLinkShare: false</code>. Google Slides can only replace an image from a URL, so when the command runs, SheetSpeed briefly link-shares a temporary PNG (<code>anyone with the link</code>, discovery off) in the user’s Drive, then tries to unshare and delete it. Cleanup can fail if the browser closes mid-way. Where link sharing is prohibited, set the policy to <code>false</code>.</p>
 <h2>OAuth (optional Google connection)</h2>
@@ -136,7 +137,7 @@ a { color:#1a1a1a; }
 <li>Users can disconnect in SheetSpeed Settings and revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 </ul>
 <h2>Subprocessors (what Dressler Labs actually uses)</h2>
-<p>Listed at https://sheetspeed.agi-jarvis.com/subprocessors/: Google (Chrome Web Store, Google APIs, Fonts, Workspace mail), GitHub Pages, Cloudflare (including Web Analytics on the website). <strong>No checkout vendor is a current subprocessor.</strong> SheetSpeed is free.</p>
+<p>Listed at https://sheetspeed.agi-jarvis.com/subprocessors/: Google (Chrome Web Store, Google APIs, Fonts, Workspace mail), GitHub Pages, Cloudflare (DNS, CDN, Web Analytics, and, for Chrome extension 0.4.8, Workers and D1 for anonymous product telemetry). <strong>No checkout vendor is a current subprocessor.</strong> SheetSpeed is free.</p>
 <p>Spreadsheet content is not processed by Dressler Labs.</p>
 <h2>Allow, force-install, or block (Google Admin)</h2>
 <p>Cite: <a href="https://support.google.com/chrome/a/answer/6177431">Allow or block apps and extensions</a> and <a href="https://support.google.com/chrome/a/answer/6306504">Automatically install apps and extensions</a>.</p>
@@ -156,7 +157,7 @@ a { color:#1a1a1a; }
 <p><strong>Windows, Mac or Linux browsers</strong> need Chrome browser management turned on for that OU (<a href="https://support.google.com/chrome/a/answer/2657289">Set Chrome policies</a>).</p>
 <h2>How to remove it</h2>
 <ul>
-<li><strong>Not force-installed:</strong> the user opens <code>chrome://extensions</code> and removes SheetSpeed. Uninstalling deletes local extension storage (settings and undo records). It cannot undo edits already written to the Google file.</li>
+<li><strong>Not force-installed:</strong> the user opens <code>chrome://extensions</code> and removes SheetSpeed. Uninstalling deletes local extension storage (settings, the local anonymous install ID, and undo records). It cannot undo edits already written to the Google file.</li>
 <li><strong>Force-installed:</strong> an admin changes the installation policy off of Force install, or sets <strong>Block</strong>. Google documents that removing an item from the force-install list removes it from the user’s machine (<a href="https://support.google.com/chrome/a/answer/6306504">force-install article</a>).</li>
 <li><strong>Google account access:</strong> Settings → Disconnect in the extension, and revoke SheetSpeed at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 <li>Inspect Drive for any leftover “SheetSpeed refresh (temporary).png” if Refresh from Sheets was used.</li>
@@ -198,6 +199,11 @@ a { color:#1a1a1a; }
 <td>Cloudflare, GitHub Pages, Google Fonts, Cloudflare Web Analytics. No spreadsheet content.</td>
 </tr>
 <tr>
+<td>Anonymous product telemetry (Chrome extension 0.4.8)</td>
+<td>Only when telemetry is on (the default). Settings can turn it off. <code>telemetryEnabled: false</code> disables every telemetry request and deletes the local identifier.</td>
+<td><code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code> (Cloudflare Workers and D1). Allowlisted fields only. No document contents, URLs, document IDs, emails, accounts, or cookies. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Kept for 24 months.</td>
+</tr>
+<tr>
 <td>Checkout data</td>
 <td>Not collected. SheetSpeed is free.</td>
 <td>No checkout vendor is a current subprocessor. SheetSpeed is free.</td>
@@ -211,7 +217,7 @@ a { color:#1a1a1a; }
 <li>If the extension was <strong>not</strong> force-installed: open <code>chrome://extensions</code> and remove SheetSpeed. The extension ID <code>ljlmgielacploapelnjhodicgbjipcaa</code> should no longer appear.</li>
 <li>If it <strong>was</strong> force-installed: an admin must set the installation policy to <strong>Block</strong>, or remove <strong>Force install</strong>, then confirm it is gone on a test machine. Users cannot remove a force-installed extension themselves.</li>
 <li>Revoke Google access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, and use Disconnect in SheetSpeed Settings if the extension is still installed.</li>
-<li>Uninstalling deletes Chrome extension storage on that profile (settings and undo/recovery records). It cannot undo edits already saved in the Google file, and it cannot erase a leftover Drive temporary PNG — check Drive for “SheetSpeed refresh (temporary).png” if Refresh from Sheets was used.</li>
+<li>Uninstalling deletes Chrome extension storage on that profile (settings, the local anonymous install ID, and undo/recovery records). It cannot undo edits already saved in the Google file, and it cannot erase a leftover Drive temporary PNG — check Drive for “SheetSpeed refresh (temporary).png” if Refresh from Sheets was used. Telemetry rows already stored are not linked to an email, so a support request cannot select them; they are deleted after 24 months.</li>
 <li>Dressler Labs holds no copy of your spreadsheets to delete. To delete support email you sent, email jarvis@agi-jarvis.com and ask.</li>
 </ol>
 <h2>Change of control</h2>

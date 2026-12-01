@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS dau_days (install_id TEXT NOT NULL, ts_day TEXT NOT NULL, surface TEXT NOT NULL, os TEXT NOT NULL, ext_version TEXT NOT NULL, PRIMARY KEY (install_id, ts_day, surface));
+CREATE TABLE IF NOT EXISTS shortcut_counts (ts_day TEXT NOT NULL, shortcut_id TEXT NOT NULL, surface TEXT NOT NULL, outcome TEXT NOT NULL, ext_version TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ts_day, shortcut_id, surface, outcome, ext_version));

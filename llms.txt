@@ -8,6 +8,10 @@ This site covers Chrome extension version 0.4.6 r65, the live Chrome Web Store v
 
 SheetSpeed 0.4.6 brings Excel, Word and PowerPoint Alt shortcuts with on-screen key tips across Google Sheets, Docs and Slides: 500+ commands, including 140+ Docs shortcuts. Trace precedents is free. Trace dependents, goal seek, what-if tables, freeze panes, auto-color, export as image, font/fill color cycles, number format cycles, format painter, clear filters, clear all, Paste Exact, and Refresh from Sheets (Ctrl+Alt+Shift+R) are included.
 
+## Anonymous product telemetry (Chrome extension 0.4.8, 30 November 2026)
+
+Chrome extension 0.4.8 can send anonymous product telemetry to https://sheetspeed.agi-jarvis.com/v1/telemetry. It is on by default. Settings has an opt-out and a Reset anonymous ID control. The managed policy telemetryEnabled set to false disables all telemetry network requests and deletes the local identifier. Allowlisted fields: schema version (v), a local random UUID (install_id, stored only in chrome.storage.local and never synced), session_ping or shortcut_used, surface (sheets, docs, or slides), shortcut command ID, outcome (ok or fail), OS family, extension version, and UTC date (ts_day). Never collected: spreadsheet, document, or slide contents, URLs, document IDs, emails, accounts, cookies, or IP addresses. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Records are kept for 24 months. The request is a credential-less CORS fetch from the background service worker. There is no host_permissions list. Spreadsheet, document, and slide contents still never reach a SheetSpeed server. SheetSpeed for Excel on Mac still has no network or telemetry. The live Chrome Web Store build remains 0.4.6 r65 until 0.4.8 is published.
+
 Official website: https://sheetspeed.agi-jarvis.com/
 Chrome Web Store: https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa
 Store extension ID (IT allowlist): ljlmgielacploapelnjhodicgbjipcaa

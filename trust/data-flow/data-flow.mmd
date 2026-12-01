@@ -10,18 +10,17 @@ flowchart LR
   CF[Cloudflare]
   Site[GitHub Pages website]
   Fonts[Google Fonts]
+  Tel[Anonymous telemetry Worker and D1]
   Mail[Google Workspace mailbox]
-  EP[ExtensionPay - not current; after 30-day notice when billing opens]
-  Stripe[Stripe - not current; after 30-day notice when billing opens]
 
   User --> Ext
   Ext --> Page
   Ext --> Local
   Ext -.-> Sync
-  Ext -->|Pro after consent| GAPI
+  Ext -->|optional Google-connected tools after consent| GAPI
   GAPI -.-> Drive
+  Ext -.->|0.4.8 if telemetry is on| Tel
   User --> CWS
   User --> CF --> Site
   CF --> Fonts
   User -->|support email| Mail
-  Ext -.->|not a current subprocessor| EP --> Stripe

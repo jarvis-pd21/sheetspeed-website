@@ -78,8 +78,8 @@
     </tr>
     <tr>
       <td>Cloudflare, Inc.</td>
-      <td>DNS, reverse proxy and CDN in front of the website; a Cloudflare Worker serves <code>/sitemap.xml</code> and <code>/robots.txt</code>; Cloudflare Web Analytics (a beacon on live pages) collects visit metrics.</td>
-      <td>Request metadata such as IP address, user-agent, requested URL and referrer; Web Analytics visit metrics. No cookies are required for the default Cloudflare Web Analytics beacon, but the request still reaches Cloudflare.</td>
+      <td>DNS, reverse proxy and CDN in front of the website; a Cloudflare Worker serves <code>/sitemap.xml</code> and <code>/robots.txt</code>; Cloudflare Workers and D1 receive and store anonymous product telemetry at <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code> (Chrome extension 0.4.8); Cloudflare Web Analytics (a beacon on live pages) collects visit metrics.</td>
+      <td>For ordinary website requests: metadata such as IP address, user-agent, requested URL and referrer, plus Web Analytics visit metrics. No cookies are required for the default Cloudflare Web Analytics beacon, but the request still reaches Cloudflare. For anonymous product telemetry, only the allowlisted fields in the <a href="/privacy/">Privacy Policy</a> are stored (schema version, local random install ID, event type, surface, shortcut command ID, outcome, OS family, extension version, and UTC date). IP addresses and User-Agent headers on telemetry requests are discarded at the edge and are never stored or logged. Telemetry records are kept for 24 months. Spreadsheet, document, and slide contents are not included.</td>
       <td>United States and Cloudflare’s global edge network</td>
       <td><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a> · <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare Customer DPA</a> · <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></td>
     </tr>
@@ -90,7 +90,7 @@
 
 <h2>Not listed, and why</h2>
 <ul>
-  <li><strong>No SheetSpeed application server, and no AI provider</strong> in the Chrome Web Store package.</li>
+  <li><strong>No SheetSpeed server for spreadsheet, document, or slide content, and no AI provider</strong> in the Chrome Web Store package. Chrome extension 0.4.8 does use a first-party Cloudflare Worker and D1 database for the anonymous telemetry described in the Cloudflare row. SheetSpeed for Excel on Mac still has no network entitlement and no telemetry.</li>
   <li><strong>No separate email or form provider.</strong> The site uses a <code>mailto:</code> link to <a href="mailto:jarvis@agi-jarvis.com">jarvis@agi-jarvis.com</a>; the mailbox is Google Workspace, listed above. There is no hosted contact form.</li>
   <li><strong>No first-party analytics script</strong> in the website source. The only analytics found on the live site is the Cloudflare Web Analytics beacon injected at the edge.</li>
   <li><strong>Chrome sync storage</strong> is the user’s own Chrome profile, if the user enables settings sync. It is not a Dressler Labs subprocessor.</li>
