@@ -42,6 +42,7 @@
 <h2>2. Roles and an important limit on scope</h2>
 <p>Customer is the controller (or a processor acting for a third-party controller) of Customer Personal Data. Dressler Labs is a processor only where it actually processes Customer Personal Data on Customer’s behalf, as described in Annex A.</p>
 <p><strong>Spreadsheet, document and presentation content is not processed by Dressler Labs.</strong> SheetSpeed runs in the user’s browser, on the open Google Sheets, Docs or Slides page. Optional Google-connected tools, after the user connects a Google account, call Google’s Sheets, Slides and Drive APIs directly from the browser under that user’s Google account. Dressler Labs operates no server that receives the user’s access token or the contents of the user’s spreadsheets, documents or slides. Those contents therefore never reach Dressler Labs, and this DPA does not treat Dressler Labs as a processor of that content. Google processes that content under the user’s (or Customer’s) own agreement with Google.</p>
+<p>Chrome extension 0.4.8 can send anonymous product telemetry to <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code>, a first-party Cloudflare Worker backed by D1. The request is a credential-less CORS <code>fetch</code> from the background service worker. There is no <code>host_permissions</code> list. The only fields accepted are schema version (<code>v</code>), a local random UUID (<code>install_id</code>, stored only in <code>chrome.storage.local</code> and never synced), event type (<code>session_ping</code> or <code>shortcut_used</code>), surface (<code>sheets</code>, <code>docs</code>, or <code>slides</code>), shortcut command ID, outcome (<code>ok</code> or <code>fail</code>), OS family, extension version, and UTC date (<code>ts_day</code>). Shortcut counts are stored without <code>install_id</code>. The endpoint never accepts spreadsheet, document, or slide contents, URLs, document IDs, emails, accounts, or cookies. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Telemetry is on by default. Extension Settings has an opt-out and a “Reset anonymous ID” control. If Customer sets the <code>telemetryEnabled</code> managed policy to <code>false</code>, the extension disables all telemetry network requests and deletes the local identifier.</p>
 <p>If the user turns on settings sync, shortcut settings are also stored in Chrome sync storage under the user’s Chrome profile. That is Google Chrome’s sync service for the user, not processing by Dressler Labs.</p>
 <p>The local development AI helper is not included in the Chrome Web Store package, and the Store version does not send document contents to an AI provider.</p>
 
@@ -50,6 +51,7 @@
 <ul>
   <li><strong>Support and procurement communications</strong> that Customer or its users send to <a href="mailto:jarvis@agi-jarvis.com">jarvis@agi-jarvis.com</a> (message content, sender name and email address, and any attachments they choose to include).</li>
   <li><strong>Website technical data</strong> created when Customer’s users visit <a href="https://sheetspeed.agi-jarvis.com/">https://sheetspeed.agi-jarvis.com</a> (for example IP address, user-agent, requested URL and referrer), which is handled by the website host and related vendors listed at <a href="/subprocessors/">/subprocessors/</a>.</li>
+  <li><strong>Anonymous product telemetry</strong> from Chrome extension 0.4.8, limited to the allowlisted fields in section 2. IP addresses and User-Agent headers from those requests are discarded at the edge and are not part of this processing.</li>
 </ul>
 <p>We do not sell personal data, use it for advertising, or use it to train AI models. We do not claim SOC 2, ISO 27001, a designated data protection officer, insurance coverage, or any other certification or assurance that is not stated here.</p>
 
@@ -61,12 +63,12 @@
 <ul>
   <li>The Chrome extension is Manifest V3. Extension pages use a content security policy of <code>script-src 'self'; object-src 'none'</code>.</li>
   <li>Content scripts match Google Sheets, Docs and Slides document URLs, not all websites.</li>
-  <li>There is no SheetSpeed-operated backend for workbook or document content, and no AI provider in the Chrome Web Store package.</li>
+  <li>There is no SheetSpeed-operated backend for workbook or document content, and no AI provider in the Chrome Web Store package. The 0.4.8 telemetry Worker stores only the allowlisted anonymous fields. Request logging is disabled, and raw IP addresses and User-Agent headers are not stored.</li>
   <li>Optional Google-connected tools obtain a Google access token through Chrome’s <code>identity</code> API after the user consents. The token stays in the browser and is used only to call the Google APIs listed in the Privacy Policy.</li>
   <li>Connected Google API requests use HTTPS. There is no additional SheetSpeed encryption layer over Chrome local storage.</li>
   <li>Shortcut settings and undo or recovery records are stored in Chrome local storage on the user’s device. Undo records can contain cell values and formatting of affected ranges; the user can clear them in Settings or by uninstalling the extension.</li>
   <li>The 0.4.6 Chrome Web Store package (commit <code>c72ec7e</code>, zip SHA-256 <code>6f24355f5201f6148045847fb53fc68772523068285911fee5c65837aef8138a</code>) does not add a content script on any site other than Google Sheets, Docs and Slides document pages.</li>
-  <li>The public website is a static site on GitHub Pages, served through Cloudflare, including a Cloudflare Worker for <code>/sitemap.xml</code> and <code>/robots.txt</code>. Live pages currently also load Cloudflare Web Analytics.</li>
+  <li>The public website is a static site on GitHub Pages, served through Cloudflare, including a Cloudflare Worker for <code>/sitemap.xml</code> and <code>/robots.txt</code>. Live pages currently also load Cloudflare Web Analytics. Anonymous product telemetry uses a separate Cloudflare Worker and D1 database at <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code>.</li>
   <li>Vulnerability reports can be sent to <a href="mailto:jarvis@agi-jarvis.com">jarvis@agi-jarvis.com</a> as described on the <a href="/security/">Security</a> page. We do not claim a bug bounty or a general support response-time agreement.</li>
 </ul>
 
@@ -83,7 +85,7 @@
 <p>We will notify Customer without undue delay, and in any event within 72 hours, after becoming aware of a personal-data breach affecting Customer Personal Data we process. The notice will describe, to the extent then reasonably known, the nature of the breach, the categories and approximate number of data subjects and records concerned, the likely consequences, and the measures taken or proposed.</p>
 
 <h2>9. Return and deletion</h2>
-<p>At the end of the processing, or on Customer’s written request, we will delete or return Customer Personal Data we hold, except where law requires retention. Support emails may be retained as long as needed to complete the request and for a reasonable records period, then deleted on request where law allows.</p>
+<p>At the end of the processing, or on Customer’s written request, we will delete or return Customer Personal Data we hold, except where law requires retention. Support emails may be retained as long as needed to complete the request and for a reasonable records period, then deleted on request where law allows. Anonymous telemetry records are kept for 24 months and then deleted. They are not linked to an email or account, so a support request cannot select one person’s telemetry rows. Setting <code>telemetryEnabled</code> to <code>false</code>, turning telemetry off in Settings, resetting the anonymous ID, or uninstalling deletes the local identifier and stops new telemetry requests.</p>
 <p>We cannot delete data that was never sent to us, including spreadsheet content, local Chrome storage on a user’s device, or data held by Google under Customer’s or the user’s own Google account.</p>
 
 <h2>10. Audits</h2>
@@ -115,13 +117,14 @@
 <ul>
   <li><strong>Subject matter.</strong> Providing the free SheetSpeed Chrome extension and the website at <a href="https://sheetspeed.agi-jarvis.com/">https://sheetspeed.agi-jarvis.com</a>, including support.</li>
   <li><strong>Duration.</strong> For the term of Customer’s use of SheetSpeed, plus any limited retention period required by law or section 9.</li>
-  <li><strong>Nature and purpose.</strong> Receiving and responding to support and procurement requests, and operating and securing the public website. Not processing spreadsheet, document or presentation content.</li>
+  <li><strong>Nature and purpose.</strong> Receiving and responding to support and procurement requests, operating and securing the public website, and, for Chrome extension 0.4.8, receiving anonymous product telemetry. Not processing spreadsheet, document or presentation content.</li>
   <li><strong>Categories of data subjects.</strong> Customer’s employees, contractors and other authorized users who install SheetSpeed, visit the website, or email support.</li>
   <li><strong>Categories of personal data.</strong>
     <ul>
       <li>Support communications: email address, name if provided, message content, and attachments the sender chooses to include. The Support page asks senders not to include confidential spreadsheet or document contents.</li>
       <li>Website technical data: IP address, user-agent, requested URL, referrer, and similar request metadata, including visit metrics collected by Cloudflare Web Analytics on live pages.</li>
-      <li>Not included: spreadsheet, Doc or Slide contents; Google access tokens; local undo records and settings, which remain on the user’s device (or in the user’s Chrome sync profile if the user enables sync).</li>
+      <li>Anonymous product telemetry (Chrome extension 0.4.8): schema version (<code>v</code>), local random UUID (<code>install_id</code>), event type (<code>session_ping</code> or <code>shortcut_used</code>), surface (<code>sheets</code>, <code>docs</code>, or <code>slides</code>), shortcut command ID, outcome (<code>ok</code> or <code>fail</code>), OS family, extension version, and UTC date (<code>ts_day</code>). Retained for 24 months. Shortcut counts do not include <code>install_id</code>. IP addresses and User-Agent headers are discarded at the edge and are not stored.</li>
+      <li>Not included: spreadsheet, Doc or Slide contents; URLs; document IDs; emails; accounts; cookies; Google access tokens; local undo records and settings, which remain on the user’s device (or in the user’s Chrome sync profile if the user enables sync).</li>
     </ul>
   </li>
   <li><strong>Special categories of data.</strong> Not sought. A support mailbox may incidentally receive whatever a sender includes; we ask that sensitive data and confidential document contents not be sent.</li>

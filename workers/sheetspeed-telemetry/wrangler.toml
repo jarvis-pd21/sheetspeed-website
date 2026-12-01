@@ -1,0 +1,22 @@
+name = "sheetspeed-telemetry"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+# Do not publish a workers.dev hostname. The only public route is the
+# first-party telemetry path on the sheetspeed zone.
+workers_dev = false
+
+# Route: sheetspeed.agi-jarvis.com/v1/telemetry* on zone agi-jarvis.com
+[[routes]]
+pattern = "sheetspeed.agi-jarvis.com/v1/telemetry*"
+zone_name = "agi-jarvis.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sheetspeed-telemetry"
+# Live D1 database for sheetspeed-telemetry. schema.sql is already applied.
+database_id = "b77d25cd-7e39-4bcd-9b67-19873acbfb68"
+
+# Request logging is off so raw requests and IP addresses are never logged.
+[observability]
+enabled = false

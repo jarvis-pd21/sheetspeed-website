@@ -4,7 +4,7 @@
 
 ## Scope
 
-Dressler Labs does not host spreadsheet, Doc or Slide content. A “personal-data breach” here means unauthorized access to or loss of personal data **we actually hold** — for example, support email or website analytics identifiers — not a leak of a workbook that never left Google and the user’s browser.
+Dressler Labs does not host spreadsheet, Doc or Slide content. A “personal-data breach” here means unauthorized access to or loss of personal data **we actually hold** — for example, support email, website analytics identifiers, or anonymous product-telemetry records from Chrome extension 0.4.8 — not a leak of a workbook that never left Google and the user’s browser. Telemetry records are the allowlisted fields only (schema version, local random install ID, event type, surface, shortcut command ID, outcome, OS family, extension version, and UTC date). IP addresses and User-Agent headers from those requests are discarded at the edge and are not stored.
 
 We cannot detect or notify you about a compromise of your Google account, your Chrome profile, or Google’s APIs. Those are Google’s and your processes.
 

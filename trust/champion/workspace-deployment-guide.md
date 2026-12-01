@@ -43,24 +43,26 @@
 
 ## 4. Managed policies
 
-Version 0.4.6 r65, the live Chrome Web Store version published 2026-11-19, ships a `storage.managed_schema` with three boolean keys. A missing key leaves the default in place. `false` forces the feature off, including when a user already turned it on. There is no admin key that forces Refresh from Sheets or settings sync on.
+Version 0.4.6 r65, the live Chrome Web Store version published 2026-11-19, ships a `storage.managed_schema` with three boolean keys. Chrome extension 0.4.8 adds `telemetryEnabled`. A missing key leaves the default in place. `false` forces the feature off, including when a user already turned it on. There is no admin key that forces Refresh from Sheets or settings sync on. Telemetry is on unless the user opts out or `telemetryEnabled` is `false`.
 
 | Key | Default when unset | When set to `false` |
 | --- | --- | --- |
 | `slidesLinkShare` | Off. The user may opt in from Settings. | Refresh from Sheets cannot run. The temporary anyone-with-the-link PNG is never created. |
 | `settingsSync` | Off until the user opts in. | Shortcut settings are not written to Chrome sync. Cell contents are never synced. |
 | `googleApiTools` | API tools stay available after the user connects Google. | Sheets, Slides and Drive API calls are refused. Keyboard menu commands keep working. |
+| `telemetryEnabled` (Chrome extension 0.4.8) | On. The extension may send anonymous product telemetry. | Disables all telemetry network requests and deletes the local anonymous identifier. |
 
-In the Google Admin console, open the SheetSpeed item under **Devices > Chrome > Apps & extensions > Users & browsers** (or **Chrome browser > Apps & extensions**) and paste this into **Policy for extensions**. This example keeps Refresh from Sheets and settings sync off for the OU:
+In the Google Admin console, open the SheetSpeed item under **Devices > Chrome > Apps & extensions > Users & browsers** (or **Chrome browser > Apps & extensions**) and paste this into **Policy for extensions**. This example keeps Refresh from Sheets and settings sync off, and turns anonymous telemetry off, for the OU:
 
 ```json
 {
   "slidesLinkShare": false,
-  "settingsSync": false
+  "settingsSync": false,
+  "telemetryEnabled": false
 }
 ```
 
-Leave a key out to keep the default. Set `googleApiTools` to `false` only if the OU must not use Google API tools.
+Leave a key out to keep the default. Set `googleApiTools` to `false` only if the OU must not use Google API tools. `telemetryEnabled: false` is for Chrome extension 0.4.8: it disables all telemetry network requests and deletes the local identifier. Omit it to leave telemetry on.
 
 On managed Windows, Mac or Linux browsers, the same values can be set under Chrome’s `3rdparty` extension policy:
 
@@ -70,7 +72,8 @@ On managed Windows, Mac or Linux browsers, the same values can be set under Chro
     "extensions": {
       "ljlmgielacploapelnjhodicgbjipcaa": {
         "slidesLinkShare": false,
-        "settingsSync": false
+        "settingsSync": false,
+        "telemetryEnabled": false
       }
     }
   }
