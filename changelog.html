@@ -32,7 +32,7 @@
  "name": "SheetSpeed Changelog",
  "url": "https://sheetspeed.agi-jarvis.com/changelog.html",
  "description": "Public product notes for SheetSpeed.",
- "dateModified": "2026-11-30",
+ "dateModified": "2026-12-01",
  "publisher": {
   "@type": "Organization",
   "name": "SheetSpeed",
@@ -88,6 +88,19 @@
     "name": "SheetSpeed"
    },
    "dateModified": "2026-11-30",
+   "image": "https://sheetspeed.agi-jarvis.com/assets/og/changelog.png",
+   "mainEntityOfPage": "https://sheetspeed.agi-jarvis.com/changelog.html"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "SheetSpeed for Excel on Mac v0.1.3 (Build 6)",
+   "datePublished": "2026-11-02",
+   "url": "https://sheetspeed.agi-jarvis.com/changelog.html#2026-11-02",
+   "author": {
+    "@type": "Organization",
+    "name": "SheetSpeed"
+   },
+   "dateModified": "2026-12-01",
    "image": "https://sheetspeed.agi-jarvis.com/assets/og/changelog.png",
    "mainEntityOfPage": "https://sheetspeed.agi-jarvis.com/changelog.html"
   },
@@ -239,7 +252,7 @@
       <div class="wrap feature-blocks">
         <article class="feature-block" id="2026-11-30-telemetry">
           <h2>2026-11-30 — Chrome extension 0.4.8</h2>
-          <p>Optional, privacy-preserving first-party product telemetry. When it is on, the extension sends anonymous events to <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code> with a credential-less CORS fetch from the background service worker. There is still no host permission list. Allowlisted fields are schema version (<code>v</code>), a local random UUID (<code>install_id</code>, stored only in <code>chrome.storage.local</code> and never synced), event type (<code>session_ping</code> or <code>shortcut_used</code>), surface (<code>sheets</code>, <code>docs</code>, or <code>slides</code>), shortcut command ID, outcome (<code>ok</code> or <code>fail</code>), OS family, extension version, and UTC date (<code>ts_day</code>). Spreadsheet, document, and slide contents, URLs, document IDs, emails, accounts, and cookies are never collected. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Records are kept for 24 months. Telemetry is on by default, with a Settings opt-out and a “Reset anonymous ID” control. Enterprise administrators can set the <code>telemetryEnabled</code> managed policy to <code>false</code>, which disables all telemetry network requests and deletes the local identifier. SheetSpeed for Excel on Mac still has no network or telemetry.</p>
+          <p>Optional, privacy-preserving first-party product telemetry. When it is on, the extension sends anonymous events to <code>https://sheetspeed.agi-jarvis.com/v1/telemetry</code> with a credential-less CORS fetch from the background service worker. There is still no host permission list. Allowlisted fields are schema version (<code>v</code>), a local random UUID (<code>install_id</code>, stored only in <code>chrome.storage.local</code> and never synced), event type (<code>session_ping</code> or <code>shortcut_used</code>), surface (<code>sheets</code>, <code>docs</code>, or <code>slides</code>), shortcut command ID, outcome (<code>ok</code> or <code>fail</code>), OS family, extension version, and UTC date (<code>ts_day</code>). Spreadsheet, document, and slide contents, URLs, document IDs, emails, accounts, and cookies are never collected. IP addresses and User-Agent headers are discarded at the edge and are never stored or logged. Records are kept for 24 months. Telemetry is on by default, with a Settings opt-out and a “Reset anonymous ID” control. Enterprise administrators can set the <code>telemetryEnabled</code> managed policy to <code>false</code>, which disables all telemetry network requests and deletes the local identifier. SheetSpeed for Excel on Mac v0.1.3 (Build 6) sends no telemetry. The binary is signed with an Apple Developer ID and notarized by Apple, uses Hardened Runtime with empty entitlements (no Hardened Runtime exceptions), is not App Sandboxed, and links zero network frameworks (<code>CFNetwork</code> / <code>URLSession</code>) and zero non-Apple URLs, verifiable with <code>otool -L</code> and <code>strings</code>. SHA-256 of <a href="/downloads/SheetSpeed-Mac.zip"><code>SheetSpeed-Mac.zip</code></a> is <code>f78b9ef9c60441738f38aabed79fe7df91f3482753fbf8d494b4a67f8cafebc2</code>. Verify with <code>shasum -a 256 SheetSpeed-Mac.zip</code>.</p>
         </article>
 
         <article class="feature-block" id="2026-11-30">
@@ -255,6 +268,11 @@
         <article class="feature-block" id="2026-11-19">
           <h2>2026-11-19 — SheetSpeed 0.4.6 r65 published on the Chrome Web Store</h2>
           <p>Chrome extension version 0.4.6 r65 is the live Chrome Web Store version, published 2026-11-19. Required permissions are storage, activeTab and identity. There is no host permission list. Optional hosts are sheets.googleapis.com, slides.googleapis.com, www.googleapis.com/drive/v3 and www.googleapis.com/upload/drive/v3, requested only when a tool needs them. OAuth scopes are spreadsheets, presentations and drive.file. Managed policies slidesLinkShare and settingsSync stay off unless someone opts in, and an administrator can force them off. Administrators can disable Google API tools with googleApiTools.</p>
+        </article>
+
+        <article class="feature-block" id="2026-11-02">
+          <h2>2026-11-02 — SheetSpeed for Excel on Mac v0.1.3 (Build 6)</h2>
+          <p>Developer ID signed and notarized universal build (Apple Silicon and Intel) for macOS 13+. Hardened Runtime is enabled with empty entitlements and no Hardened Runtime exceptions. The app is not App Sandboxed; macOS Accessibility and Apple Events automation in Microsoft Excel and PowerPoint require that. The binary links zero network frameworks (<code>CFNetwork</code> / <code>URLSession</code>) and contains zero non-Apple URLs, verifiable with <code>otool -L</code> and <code>strings</code>. It ships no analytics or telemetry. SHA-256 of <a href="/downloads/SheetSpeed-Mac.zip"><code>SheetSpeed-Mac.zip</code></a>: <code>f78b9ef9c60441738f38aabed79fe7df91f3482753fbf8d494b4a67f8cafebc2</code>. Verify with <code>shasum -a 256 SheetSpeed-Mac.zip</code>.</p>
         </article>
 
         <article class="feature-block" id="2026-10-25">
