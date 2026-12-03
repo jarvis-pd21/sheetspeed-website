@@ -2,10 +2,11 @@ flowchart LR
   User[User in Chrome]
   Page[Open Google Sheet / Doc / Slide]
   Ext[SheetSpeed extension]
-  Local[Chrome local storage]
+  Local[Chrome local storage for settings]
+  Session[Session memory for cell undo]
   Sync[Chrome sync if the user enables it]
-  GAPI[Google Sheets / Slides / Drive APIs]
-  Drive[Temporary PNG in the user's Drive]
+  GAPI[Google Sheets and Slides APIs]
+  PNG[Updated PNG copied or downloaded on device]
   CWS[Chrome Web Store]
   CF[Cloudflare]
   Site[GitHub Pages website]
@@ -16,10 +17,11 @@ flowchart LR
   User --> Ext
   Ext --> Page
   Ext --> Local
+  Ext --> Session
   Ext -.-> Sync
   Ext -->|optional Google-connected tools after consent| GAPI
-  GAPI -.-> Drive
-  Ext -.->|0.4.8 if telemetry is on| Tel
+  Ext -->|Refresh from Sheets, on device| PNG
+  Ext -.->|only if telemetry is enabled| Tel
   User --> CWS
   User --> CF --> Site
   CF --> Fonts

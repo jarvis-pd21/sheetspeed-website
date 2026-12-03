@@ -15,7 +15,7 @@
 1. Name the **economic buyer** and the champion.
 2. Co-write **two or three measurable success criteria** (see the mutual action plan). Establish a baseline.
 3. Confirm how software of this size is requested at your company. Do not assume a dollar amount skips IT review.
-4. Send the IT pack. Decide whether Refresh from Sheets will be used (it briefly anyone-with-link shares a temporary Drive PNG).
+4. Send the IT pack. Decide whether Refresh from Sheets will be used. In Chrome extension 0.4.9 it copies or downloads the updated PNG locally on the device and does not upload it to Google Drive.
 
 ## During the pilot
 
