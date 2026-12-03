@@ -11,8 +11,8 @@ Light branding only. Prepared with the SheetSpeed trust pack. Not a vendor pitch
 
 **Cost.** SheetSpeed is free, including for this pilot. A filled business case with **our** numbers is attached or at the trust link below. Hours saved, if we show them, are a **soft estimate**, not a hard cost reduction.
 
-**Key risk and mitigation.** The vendor does **not** have a SOC 2 report (or ISO 27001, or a penetration-test report). Mitigations: no SheetSpeed server holds our workbooks; Core needs no Google API access; permissions are limited to Google document pages and listed Google APIs; IT can pilot on a small OU and roll back by blocking the extension (Store ID `ljlmgielacploapelnjhodicgbjipcaa`). Refresh from Sheets is off by default and briefly link-shares a temporary Drive image if a user opts in; an administrator can force it off with the `slidesLinkShare` policy.
+**Key risk and mitigation.** The vendor does **not** have a SOC 2 report (or ISO 27001, or a penetration-test report). Mitigations: no SheetSpeed server holds our workbooks; Core needs no Google API access; permissions are limited to Google document pages and listed Google APIs; IT can pilot on a small OU and roll back by blocking the extension (Store ID `ljlmgielacploapelnjhodicgbjipcaa`). Refresh from Sheets is off by default. If a user opts in, Chrome extension 0.4.9 copies or downloads the updated PNG locally on the device and does not upload it to Google Drive. An administrator can force it off with the `slidesLinkShare` policy.
 
 **Action asked, and by when.** Please approve the pilot and name the owner for IT review by [date]. Security and procurement can start **in parallel**, not after the pilot. Packet: https://sheetspeed.agi-jarvis.com/trust/
 
-Last updated 30 November 2026.
+Last updated 2 December 2026.

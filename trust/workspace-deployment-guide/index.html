@@ -69,7 +69,7 @@ a { color:#1a1a1a; }
 <li>You need a Google Admin console administrator account.</li>
 <li>For Chrome on Windows, Mac or Linux, turn on Chrome browser management for the OU. See <a href="https://support.google.com/chrome/a/answer/2657289">Set Chrome policies for users or browsers</a>.</li>
 <li>Confirm whether your domain allowlists the Chrome Web Store or blocks everything by default. See <a href="https://support.google.com/chrome/a/answer/6177431">Allow or block apps and extensions</a>.</li>
-<li>Decide now whether <strong>Refresh from Sheets</strong> is in scope. It is off by default. If used, it briefly link-shares a temporary Drive PNG. If your sharing policy forbids that, set the <code>slidesLinkShare</code> policy to <code>false</code> (see Managed policies below). Testers then cannot turn it on, and you do not need the Slides / <code>drive.file</code> OAuth scopes.</li>
+<li>Decide now whether <strong>Refresh from Sheets</strong> is in scope. It is off by default. In Chrome extension 0.4.9 it copies or downloads the updated PNG locally on the device. It does not upload a PNG to Google Drive or create a shared link. Google Drive OAuth scopes and Drive host permissions have been removed. To keep the command off, set the <code>slidesLinkShare</code> policy to <code>false</code> (see Managed policies below). Testers then cannot turn it on, and the Slides OAuth scope is not required.</li>
 </ul>
 <h2>1. Pilot OU first</h2>
 <ol>
@@ -124,7 +124,7 @@ a { color:#1a1a1a; }
 </ul>
 
 <h2>4. Managed policies</h2>
-<p>Version 0.4.6 r65, the live Chrome Web Store version published 2026-11-19, ships a <code>storage.managed_schema</code> with three boolean keys. Chrome extension 0.4.8 adds <code>telemetryEnabled</code>. A missing key leaves the default in place. <code>false</code> forces the feature off, including when a user already turned it on. There is no admin key that forces Refresh from Sheets or settings sync on. Telemetry is on unless the user opts out or <code>telemetryEnabled</code> is <code>false</code>.</p>
+<p>Chrome extension 0.4.9 ships a <code>storage.managed_schema</code> with <code>slidesLinkShare</code>, <code>settingsSync</code>, <code>googleApiTools</code>, and <code>telemetryEnabled</code>. A missing key leaves the default in place. <code>false</code> forces the feature off, including when a user already turned it on. There is no admin key that forces Refresh from Sheets or settings sync on. Telemetry is off by default (strictly opt-in) starting in Chrome extension 0.4.10, and opt-out in Settings in 0.4.8 and 0.4.9. When telemetry is off, no <code>install_id</code> is generated or stored and no telemetry requests are sent. <code>telemetryEnabled</code> set to <code>false</code> forces telemetry off and deletes any local identifier. Administrators can lock telemetry org-wide with that key, alongside <code>settingsSync</code>, <code>slidesLinkShare</code>, and <code>googleApiTools</code>.</p>
 <table>
 <thead>
 <tr><th>Key</th><th>Default when unset</th><th>When set to <code>false</code></th></tr>
@@ -133,7 +133,7 @@ a { color:#1a1a1a; }
 <tr>
 <td><code>slidesLinkShare</code></td>
 <td>Off. The user may opt in from Settings.</td>
-<td>Refresh from Sheets cannot run. The temporary anyone-with-the-link PNG is never created.</td>
+<td>Refresh from Sheets cannot run. No PNG is copied or downloaded by that command.</td>
 </tr>
 <tr>
 <td><code>settingsSync</code></td>
@@ -143,12 +143,12 @@ a { color:#1a1a1a; }
 <tr>
 <td><code>googleApiTools</code></td>
 <td>API tools stay available after the user connects Google.</td>
-<td>Sheets, Slides and Drive API calls are refused. Keyboard menu commands keep working.</td>
+<td>Sheets and Slides API calls are refused. The extension does not call the Google Drive API. Keyboard menu commands keep working.</td>
 </tr>
 <tr>
-<td><code>telemetryEnabled</code> (Chrome extension 0.4.8)</td>
-<td>On. The extension may send anonymous product telemetry.</td>
-<td>Disables all telemetry network requests and deletes the local anonymous identifier.</td>
+<td><code>telemetryEnabled</code> (with <code>settingsSync</code>, <code>slidesLinkShare</code>, and <code>googleApiTools</code>)</td>
+<td>Off by default starting in Chrome extension 0.4.10 (strictly opt-in). In 0.4.8 and 0.4.9, on until the user opts out.</td>
+<td>Disables all telemetry network requests. No <code>install_id</code> is generated or stored, and any local identifier is deleted.</td>
 </tr>
 </tbody>
 </table>
@@ -158,7 +158,7 @@ a { color:#1a1a1a; }
   "settingsSync": false,
   "telemetryEnabled": false
 }</pre>
-<p>Leave a key out to keep the default. Set <code>googleApiTools</code> to <code>false</code> only if the OU must not use Google API tools. <code>telemetryEnabled: false</code> is for Chrome extension 0.4.8: it disables all telemetry network requests and deletes the local identifier. Omit it to leave telemetry on.</p>
+<p>Leave a key out to keep the default. Set <code>googleApiTools</code> to <code>false</code> only if the OU must not use Google API tools. <code>telemetryEnabled: false</code> disables all telemetry network requests and deletes any local identifier. In Chrome extension 0.4.10, omitting the key also leaves telemetry off. In 0.4.8 and 0.4.9, omitting the key leaves telemetry on until the user opts out.</p>
 <p>On managed Windows, Mac or Linux browsers, the same values can be set under Chrome’s <code>3rdparty</code> extension policy:</p>
 <pre>{
   "3rdparty": {
@@ -186,20 +186,19 @@ a { color:#1a1a1a; }
 <ul>
 <li><code>https://www.googleapis.com/auth/spreadsheets</code></li>
 <li><code>https://www.googleapis.com/auth/presentations</code> (Refresh from Sheets)</li>
-<li><code>https://www.googleapis.com/auth/drive.file</code> (Refresh from Sheets; not full Drive)</li>
 </ul>
 <p>Google currently classifies <code>spreadsheets</code> and <code>presentations</code> among high-risk Drive &amp; Docs scopes in <a href="https://support.google.com/a/answer/7281227">API controls</a>. The app may appear <strong>unverified</strong> until Google’s verification finishes. Users can be blocked from unverified apps unless an admin configures access. See <a href="https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps">Authorize unverified third-party apps</a> and <a href="https://support.google.com/a/answer/7281227">Control which apps access Google Workspace data</a>.</p>
-<p><strong>Recommended setting: Specific Google data</strong>, limited to the three scopes above — not <strong>Trusted</strong> (Trusted would allow all Google Workspace scopes).</p>
+<p><strong>Recommended setting: Specific Google data</strong>, limited to the two scopes above — not <strong>Trusted</strong> (Trusted would allow all Google Workspace scopes).</p>
 <p>Steps (from Google’s API controls article, last checked 10 November 2026):</p>
 <ol>
 <li>Admin console: <strong>Menu &gt; Security &gt; Access and data control &gt; API controls</strong>.</li>
 <li>Click <strong>Manage App Access</strong>.</li>
 <li>Click <strong>Configure new app</strong>, search by the client ID above, and select the app. If it is not searchable yet, a user in the pilot OU must attempt Connect Google once; accessed apps can take 24–48 hours to appear.</li>
 <li>Scope the change to the <strong>pilot OU</strong> first.</li>
-<li>Choose <strong>Specific Google data</strong> and allow only the scopes listed above. If Connect Google also requires Sign-in scopes, include only those Google says are required for sign-in. SheetSpeed itself requests the three scopes above, not a Google Sign-in profile scope.</li>
+<li>Choose <strong>Specific Google data</strong> and allow only the scopes listed above. If Connect Google also requires Sign-in scopes, include only those Google says are required for sign-in. SheetSpeed itself requests the two scopes above, not a Google Sign-in profile scope.</li>
 <li>Save. Confirm a pilot user can complete the consent screen, and that a user <strong>outside</strong> the OU is unchanged.</li>
 </ol>
-<p>Do <strong>not</strong> disable organization sharing policies to make Refresh from Sheets work.</p>
+<p>Do <strong>not</strong> change organization sharing policies for Refresh from Sheets. Chrome extension 0.4.9 copies or downloads the updated PNG on the device and does not create a shared link.</p>
 <h2>6. Verification checklist (pilot OU)</h2>
 <p>On a <strong>non-confidential</strong> test spreadsheet, in a managed Chrome profile:</p>
 <ul>
@@ -207,9 +206,9 @@ a { color:#1a1a1a; }
 <li>[ ] A Core shortcut works without connecting Google (for example an Alt sequence or command search).</li>
 <li>[ ] Denying the Google consent screen leaves Core working and optional Google-connected tools blocked.</li>
 <li>[ ] After consent, one optional Google-connected tool works on the test sheet, then Disconnect and revoke at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-<li>[ ] If Refresh from Sheets is in scope, a tester must opt in, then test it once and confirm the temporary Drive file is deleted. If it is out of scope, set <code>slidesLinkShare</code> to <code>false</code> and confirm the command cannot be turned on.</li>
+<li>[ ] If Refresh from Sheets is in scope, a tester must opt in, then test it once and confirm the updated PNG is copied or downloaded on the device and is not uploaded to Google Drive. If it is out of scope, set <code>slidesLinkShare</code> to <code>false</code> and confirm the command cannot be turned on.</li>
 <li>[ ] If you set a managed policy, open <code>chrome://policy</code> and confirm the SheetSpeed keys.</li>
-<li>[ ] Clear local undo history in Settings, then uninstall or Block on a test account and confirm the extension is gone.</li>
+<li>[ ] Close the browser (cell undo and modeling recovery in chrome.storage.session clear then), then uninstall or Block on a test account and confirm the extension is gone.</li>
 </ul>
 <h2>7. Broader rollout</h2>
 <p>After the pilot check-in, apply the same installation policy to parent or sibling OUs. Re-check <code>chrome://policy</code> on one machine in each new OU. A Store extension can update itself; an approved install is not a permanent version freeze — review Chrome update controls if you need to stage versions.</p>
@@ -218,9 +217,9 @@ a { color:#1a1a1a; }
 <li>In <strong>Users &amp; browsers</strong>, select the OU, set SheetSpeed to <strong>Block</strong>, or remove <strong>Force install</strong>, and Save. Google states that dropping force-install removes the item from the user’s machine.</li>
 <li>Ask users who connected Google to revoke SheetSpeed at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 <li>If you configured API controls, set the OAuth app to <strong>Blocked</strong> for that OU, or unconfigure it, so Google access tokens cannot be reused.</li>
-<li>Optional: testers inspect Drive for leftover temporary PNGs.</li>
+<li>Optional: confirm a test machine has no SheetSpeed Google Drive upload, because Chrome extension 0.4.9 does not upload a refresh PNG.</li>
 </ol>
-<p><strong>Support:</strong> jarvis@agi-jarvis.com</p><p class="prepared">Last updated 30 November 2026.</p></main>
+<p><strong>Support:</strong> jarvis@agi-jarvis.com</p><p class="prepared">Last updated 2 December 2026.</p></main>
 <footer class="x-foot no-print"><div class="x-foot-in"><a href="https://sheetspeed.agi-jarvis.com/blog/">Blog</a><a href="https://sheetspeed.agi-jarvis.com/privacy/">Privacy</a><a href="https://sheetspeed.agi-jarvis.com/terms/">Terms</a><a href="https://sheetspeed.agi-jarvis.com/support/">Support</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
 
 </body></html>
