@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sheetspeed.agi-jarvis.com/sitemap.xml
+# LLM entity facts: https://sheetspeed.agi-jarvis.com/llms.txt (not sheetspeed.com)
