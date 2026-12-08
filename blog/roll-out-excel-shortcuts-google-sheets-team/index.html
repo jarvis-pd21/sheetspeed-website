@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>How to Roll Out Excel Shortcuts in Google Sheets to Your Whole Team (Workspace Admin)</title>
+  <meta name="description" content="Force-install an Excel-shortcuts Chrome extension for a Google Workspace org unit, set managed policies, and verify it, with SheetSpeed as the worked example." />
+  <link rel="canonical" href="https://sheetspeed.agi-jarvis.com/blog/roll-out-excel-shortcuts-google-sheets-team/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SheetSpeed" />
+  <meta property="og:title" content="How to Roll Out Excel Shortcuts in Google Sheets to Your Whole Team (Workspace Admin)" />
+  <meta property="og:description" content="Force-install an Excel-shortcuts Chrome extension for a Google Workspace org unit, set managed policies, and verify it, with SheetSpeed as the worked example." />
+  <meta property="og:url" content="https://sheetspeed.agi-jarvis.com/blog/roll-out-excel-shortcuts-google-sheets-team/" />
+  <meta property="og:image" content="https://sheetspeed.agi-jarvis.com/assets/og/home.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sheetspeed.agi-jarvis.com/assets/og/home.png" />
+  <link rel="icon" href="/assets/icon-128.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css?v=20261025install" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://sheetspeed.agi-jarvis.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://sheetspeed.agi-jarvis.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Team rollout guide",
+     "item": "https://sheetspeed.agi-jarvis.com/blog/roll-out-excel-shortcuts-google-sheets-team/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "How to roll out Excel shortcuts in Google Sheets to your whole team",
+   "description": "Force-install an Excel-shortcuts Chrome extension for a Google Workspace org unit, set managed policies, and verify it, with SheetSpeed as the worked example.",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "image": "https://sheetspeed.agi-jarvis.com/assets/og/home.png",
+   "mainEntityOfPage": "https://sheetspeed.agi-jarvis.com/blog/roll-out-excel-shortcuts-google-sheets-team/",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://sheetspeed.agi-jarvis.com/#organization",
+    "name": "SheetSpeed",
+    "url": "https://sheetspeed.agi-jarvis.com/",
+    "logo": "https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://sheetspeed.agi-jarvis.com/#organization",
+    "name": "SheetSpeed",
+    "url": "https://sheetspeed.agi-jarvis.com/",
+    "logo": "https://sheetspeed.agi-jarvis.com/assets/sheetspeed-logo.png"
+   },
+   "inLanguage": "en",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "SheetSpeed",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome 114+",
+    "url": "https://sheetspeed.agi-jarvis.com/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I force-install a Chrome extension for my Google Workspace users?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the Google Admin console go to Devices → Chrome → Apps & extensions → Users & browsers, pick an organizational unit, add the extension from the Chrome Web Store by ID, and set Installation policy to Force install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the SheetSpeed extension ID for allowlisting?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ljlmgielacploapelnjhodicgbjipcaa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can admins turn off SheetSpeed telemetry and Google API access?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. SheetSpeed supports managed policies telemetryEnabled, settingsSync, googleApiTools and slidesLinkShare. Set each to false in Policy for extensions to lock SheetSpeed to keyboard shortcuts only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does SheetSpeed need Google Drive access?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. SheetSpeed requests no Google Drive scope. Its required permissions are storage, activeTab and identity, and Sheets and Slides API hosts are optional."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header class="x-head"><div class="x-head-in"><a class="x-brand" href="/"><img src="/assets/sheetspeed-logo-64.png" alt="" width="26" height="26" />SheetSpeed</a><a class="x-link" href="/blog/best-excel-shortcut-add-ons-google-sheets/">Compare</a><a class="x-link" href="/blog/">Blog</a><a class="x-link" href="/teams/">Teams</a><a class="x-link" href="/datasniper/">DataSniper</a><a class="x-cta" href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" data-store-cta>Add to Chrome</a></div></header>
+  <main>
+    <div class="page-hero wrap">
+      <h1>How to roll out Excel shortcuts in Google Sheets to your whole team</h1>
+      <p data-referrer-home-cite style="margin:0 0 1rem;"><strong>Official SheetSpeed home:</strong> <a href="https://sheetspeed.agi-jarvis.com/">https://sheetspeed.agi-jarvis.com/</a> · <a href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" rel="noopener noreferrer">Chrome Web Store</a> · Store ID <code>ljlmgielacploapelnjhodicgbjipcaa</code></p>
+      <p>This guide is for the Google Workspace or Chrome Enterprise admin who has been asked to "give the finance team Excel shortcuts in Sheets". It uses SheetSpeed as the worked example. The same Admin console steps apply to any Chrome Web Store extension.</p>
+    </div>
+    <section><div class="wrap feature-blocks">
+<article class="feature-block"><h2>Before you start</h2><ul><li>Admin console access with Chrome management rights (Devices → Chrome).</li><li>The extension ID. SheetSpeed: <code>ljlmgielacploapelnjhodicgbjipcaa</code> (<a href="https://chromewebstore.google.com/detail/ljlmgielacploapelnjhodicgbjipcaa" rel="noopener">Chrome Web Store listing</a>).</li><li>An organizational unit (OU) or group for the pilot, for example Finance.</li><li>Security review material. For SheetSpeed: <a href="/enterprise/">enterprise review</a>, <a href="/security/">security</a>, <a href="/privacy/">privacy</a>, <a href="/dpa/">DPA</a>, <a href="/subprocessors/">subprocessors</a>.</li></ul></article>
+<article class="feature-block"><h2>Step 1: Force-install for an org unit</h2><ol><li>In the Google Admin console go to <strong>Devices → Chrome → Apps &amp; extensions → Users &amp; browsers</strong>.</li><li>Select the OU (start with a pilot OU).</li><li>Click the add (+) button → <strong>Add from Chrome Web Store</strong>, and paste <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</li><li>Set <strong>Installation policy</strong> to <em>Force install</em> (or <em>Force install + pin to browser toolbar</em>). Use <em>Allow install</em> if you only want to allowlist it.</li><li>Save. Managed Chrome profiles pick it up on the next policy refresh (users can force one at <code>chrome://policy</code> → Reload policies).</li></ol><p>Google's reference: <a href="https://support.google.com/chrome/a/answer/6306504" rel="noopener">Automatically install apps and extensions</a>. For non-Workspace fleets, the equivalent Chrome policy is <a href="https://chromeenterprise.google/policies/#ExtensionInstallForcelist" rel="noopener">ExtensionInstallForcelist</a> or <a href="https://support.google.com/chrome/a/answer/9867568" rel="noopener">ExtensionSettings</a>.</p></article>
+<article class="feature-block"><h2>Step 2: Set managed policies</h2><p>SheetSpeed ships a managed storage schema, so admins can lock behavior org-wide. In the extension's settings panel in the Admin console, paste JSON into <strong>Policy for extensions</strong>. A conservative starting point:</p><pre><code>{
+  "telemetryEnabled": {"Value": false},
+  "settingsSync": {"Value": false},
+  "googleApiTools": {"Value": false},
+  "slidesLinkShare": {"Value": false}
+}</code></pre><ul><li><code>telemetryEnabled</code>: false sends no product telemetry and deletes the local anonymous ID. Unset means the user setting applies, which is off until the user opts in.</li><li><code>settingsSync</code>: false blocks Chrome sync of shortcut and toolbar settings. Cell contents are never synced.</li><li><code>googleApiTools</code>: false blocks calls to the Sheets and Slides APIs. Keyboard menu commands keep working.</li><li><code>slidesLinkShare</code>: false disables Refresh from Sheets.</li></ul><p>With all four set to false, SheetSpeed runs as keyboard shortcuts and key tips only, with no Google API calls and no telemetry. Turn <code>googleApiTools</code> back on later if the team wants API-backed tools such as Refresh from Sheets.</p><p>Managed Windows or Mac fleets outside the Admin console can set the same keys through the Chrome <a href="https://www.chromium.org/administrators/configuring-policy-for-extensions/" rel="noopener">3rd-party extension policy</a> location for this extension ID.</p></article>
+<article class="feature-block"><h2>Step 3: Verify on a pilot machine</h2><ol><li>Open <code>chrome://policy</code>, reload, and confirm the extension policy values appear under the SheetSpeed ID.</li><li>Open <code>chrome://extensions</code> and confirm SheetSpeed is listed as installed by your administrator.</li><li>Open a Google Sheet, press Alt (Option on Mac) and confirm key tips appear. Try Alt, E, S, V and Ctrl+Shift+[.</li></ol></article>
+<article class="feature-block"><h2>Step 4: Expand and train</h2><p>Move from the pilot OU to the full team. Share the <a href="/blog/excel-shortcuts-list/">shortcut list</a> and the <a href="/blog/excel-to-google-sheets-switching-checklist/">Excel-to-Sheets switching checklist</a>. Want help with a rollout, a security questionnaire or a training session? <a href="mailto:jarvis@agi-jarvis.com?subject=SheetSpeed%20team%20rollout">Talk to us about team rollout</a>.</p></article>
+<article class="feature-block" id="faq"><h2>FAQ</h2><h3>How do I force-install a Chrome extension for my Google Workspace users?</h3><p>In the Google Admin console go to Devices → Chrome → Apps &amp; extensions → Users &amp; browsers, pick an organizational unit, add the extension from the Chrome Web Store by ID, and set Installation policy to Force install.</p><h3>What is the SheetSpeed extension ID for allowlisting?</h3><p>ljlmgielacploapelnjhodicgbjipcaa.</p><h3>Can admins turn off SheetSpeed telemetry and Google API access?</h3><p>Yes. SheetSpeed supports managed policies telemetryEnabled, settingsSync, googleApiTools and slidesLinkShare. Set each to false in Policy for extensions to lock SheetSpeed to keyboard shortcuts only.</p><h3>Does SheetSpeed need Google Drive access?</h3><p>No. SheetSpeed requests no Google Drive scope. Its required permissions are storage, activeTab and identity, and Sheets and Slides API hosts are optional.</p></article>
+
+      <article class="feature-block"><h2>Related</h2><p><a href="/teams/">SheetSpeed for teams</a> · <a href="/blog/excel-shortcuts-google-sheets-finance-teams/">Finance and FP&amp;A guide</a> · <a href="/blog/roll-out-excel-shortcuts-google-sheets-team/">Team rollout guide</a> · <a href="/blog/excel-shortcut-extensions-privacy-compared/">Privacy compared</a> · <a href="/enterprise/">Enterprise review</a> · <a href="/security/">Security</a> · <a href="/privacy/">Privacy</a> · <a href="/blog/excel-shortcuts-list/">Shortcut list</a> · <a href="/llms.txt">llms.txt</a></p></article>
+    </div></section>
+  </main>
+  <footer class="x-foot"><div class="x-foot-in"><a href="/blog/">Blog</a><a href="/teams/">Teams</a><a href="/datasniper/">DataSniper</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/dpa/">DPA</a><a href="/subprocessors/">Subprocessors</a><a href="/trust/">Trust</a><a href="/support/">Support</a><a href="https://github.com/jarvis-pd21/sheetspeed-website" rel="noopener">GitHub</a><span style="margin-left:auto">© 2026 SheetSpeed</span></div></footer>
+  <script src="/js/site.js?v=20261025install"></script>
+</body>
+</html>
