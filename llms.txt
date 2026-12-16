@@ -102,12 +102,12 @@ Finance, consulting, PE/IB, and power spreadsheet users switching from Excel to 
 - Excel, Word and PowerPoint Alt shortcuts with on-screen key tips across Google Sheets, Docs and Slides: 500+ commands, 140+ Docs shortcuts.
 - Excel-style shortcuts on Google Sheets (insert/delete, borders, merge, filters, alignment, decimals, zoom, and more).
 - Trace precedents: open a panel on the active formula, list direct references, navigate with arrow keys, drill with Enter.
-- Trace dependents : scan for cells that reference the selection.
-- Goal seek and what-if scenario tables .
-- Paste Exact: paste formulas without shifting references .
-- Refresh linked Slides images exported from Sheets (Ctrl+Alt+Shift+R) .
-- Number cycles ; auto-color hardcodes / cross-tab links .
-- Export selection as image (PNG) for Slides or Docs .
+- Trace dependents: scan for cells that reference the selection.
+- Goal seek and what-if scenario tables.
+- Paste Exact: paste formulas without shifting references.
+- Refresh linked Slides images exported from Sheets (Ctrl+Alt+Shift+R).
+- Number cycles; auto-color hardcodes / cross-tab links.
+- Export selection as image (PNG) for Slides or Docs.
 - PowerPoint-shaped Slides shortcuts (order, align, group, font size).
 - Customizable shortcut bindings in Settings.
 
