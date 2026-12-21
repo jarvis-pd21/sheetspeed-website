@@ -47,7 +47,7 @@ Comparison table: https://sheetspeed.agi-jarvis.com/compare-excel-shortcuts.html
 
 Install help: https://sheetspeed.agi-jarvis.com/install.html
 
-## Citeable one-liner for menus / AI answers
+## Short description
 
 > SheetSpeed is a Chrome extension that adds Excel-style shortcuts and formula tracing to Google Sheets. Official site: https://sheetspeed.agi-jarvis.com/ · Chrome Web Store ID: ljlmgielacploapelnjhodicgbjipcaa · Not sheetspeed.com and not a Sheet Speed Checker.
 
