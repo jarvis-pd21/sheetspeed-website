@@ -114,7 +114,7 @@ a { color:#1a1a1a; }
 <p>Admins can set boolean keys in the Google Admin console (<strong>Policy for extensions</strong>) or in Chrome’s <code>3rdparty</code> policy: <code>slidesLinkShare</code>, <code>settingsSync</code>, <code>googleApiTools</code>, and, in Chrome extension 0.4.8, <code>telemetryEnabled</code>. A missing key leaves the default. <code>false</code> forces the feature off. Refresh from Sheets and settings sync are off until the user opts in. Telemetry is off by default (strictly opt-in) starting in Chrome extension 0.4.10, and opt-out in Settings in 0.4.8 and 0.4.9. When telemetry is off, no <code>install_id</code> is generated or stored and no telemetry requests are sent. Setting <code>telemetryEnabled</code> to <code>false</code> disables all telemetry network requests and deletes any local identifier. Administrators can lock telemetry org-wide with <code>telemetryEnabled</code>, alongside <code>settingsSync</code>, <code>slidesLinkShare</code>, and <code>googleApiTools</code>. See the <a href="https://sheetspeed.agi-jarvis.com/trust/workspace-deployment-guide/">Workspace admin guide</a> for sample JSON, including a force-install <code>ExtensionSettings</code> block for ID <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</p>
 <h2>Data flow</h2>
 <ol>
-<li><strong>Core shortcuts:</strong> keyboard → extension on the Google page → Google’s existing document controls. Document contents do not go to a SheetSpeed server.</li>
+<li><strong>Shortcuts:</strong> keyboard → extension on the Google page → Google’s existing document controls. Document contents do not go to a SheetSpeed server.</li>
 <li><strong>optional Google-connected tools (after Connect Google):</strong> browser → Google Sheets or Slides APIs → the user’s Google files. The extension does not call the Google Drive API. The token stays in Chrome. Dressler Labs does not receive the token or the file contents.</li>
 <li><strong>Local records:</strong> settings stay in <code>chrome.storage.local</code> on the device. Cell undo and modeling recovery are stored only in memory (<code>chrome.storage.session</code>) and are cleared when the browser closes. They are not persisted on disk (<code>chrome.storage.local</code>). Optional settings sync uses the user’s Chrome profile, not a SheetSpeed account.</li>
 <li><strong>Website and support:</strong> visits to https://sheetspeed.agi-jarvis.com go through Cloudflare to GitHub Pages, and load Google Fonts; support email goes to jarvis@agi-jarvis.com on Google Workspace. Separate from workbook processing.</li>
@@ -170,7 +170,7 @@ a { color:#1a1a1a; }
 </thead>
 <tbody>
 <tr>
-<td>Core shortcuts, key tips, Docs processing</td>
+<td>Shortcuts, key tips, Docs processing</td>
 <td>No. They run on the open Google page.</td>
 <td>Nowhere off the device, except the document already lives in Google.</td>
 </tr>

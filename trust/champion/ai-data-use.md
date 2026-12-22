@@ -6,7 +6,7 @@ SheetSpeed’s **Chrome extension does not send your spreadsheet, Doc or Slide c
 
 Chrome extension 0.4.9 does not include a local companion app. The package has no local-companion permission and no companion host, and Settings does not mention a local model. Review the Store package when you assess production risk.
 
-**Core** shortcuts and key tips run locally in the browser and do not call a Google API.
+**SheetSpeed** shortcuts and key tips run locally in the browser and do not call a Google API.
 
 **Optional Google-connected tools**, after the user consents, call Google APIs from the browser. That is Google’s API, not an AI service.
 
