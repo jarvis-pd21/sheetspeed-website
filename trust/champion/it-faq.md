@@ -33,7 +33,7 @@ Admins can set boolean keys in the Google Admin console (**Policy for extensions
 
 ## Data flow
 
-1. **Core shortcuts:** keyboard → extension on the Google page → Google’s existing document controls. Document contents do not go to a SheetSpeed server.
+1. **Shortcuts:** keyboard → extension on the Google page → Google’s existing document controls. Document contents do not go to a SheetSpeed server.
 2. **optional Google-connected tools (after Connect Google):** browser → Google Sheets or Slides APIs → the user’s Google files. The extension does not call the Google Drive API. The token stays in Chrome. Dressler Labs does not receive the token or the file contents.
 3. **Local records:** settings stay in `chrome.storage.local` on the device. Cell undo and modeling recovery are stored only in memory (`chrome.storage.session`) and are cleared when the browser closes. They are not persisted on disk (`chrome.storage.local`). Optional settings sync uses the user’s Chrome profile, not a SheetSpeed account.
 4. **Website and support:** visits to https://sheetspeed.agi-jarvis.com go through Cloudflare to GitHub Pages, and load Google Fonts; support email goes to jarvis@agi-jarvis.com on Google Workspace. Separate from workbook processing.
@@ -90,7 +90,7 @@ If your domain **blocks all Chrome Web Store items except an allowlist**, add th
 
 | What | Does it leave the browser? | Where it goes |
 | --- | --- | --- |
-| Core shortcuts, key tips, Docs processing | No. They run on the open Google page. | Nowhere off the device, except the document already lives in Google. |
+| Shortcuts, key tips, Docs processing | No. They run on the open Google page. | Nowhere off the device, except the document already lives in Google. |
 | optional Google-connected tool reads and writes, after consent | Yes, to **Google only**, from the browser. | `sheets.googleapis.com`, and for Refresh from Sheets also `slides.googleapis.com`. The updated PNG is copied or downloaded on the device. The extension does not call the Google Drive API. |
 | Settings | Settings sync is off by default. Only if the user turns it on. An administrator can force sync off. Cell values are never synced. | `chrome.storage.local` (`sheetspeedSettings`); optional Chrome sync under the user’s profile. |
 | Support email you choose to send | Yes, if you email support. | jarvis@agi-jarvis.com on Google Workspace. |

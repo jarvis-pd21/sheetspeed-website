@@ -56,7 +56,7 @@ Hi [team],
 
 On [date] we are starting a [30]-day pilot of SheetSpeed, a Chrome extension that adds familiar Excel, Word and PowerPoint shortcuts to Google Sheets, Docs and Slides.
 
-What changes on day one: after your admin allows it, or after you install it from the Chrome Web Store, the shortcuts work in your existing Google files. There is no new file format and no new login for Core shortcuts. Optional Google-connected tools will ask for Google permission if you use them.
+What changes on day one: after your admin allows it, or after you install it from the Chrome Web Store, the shortcuts work in your existing Google files. There is no new file format and no new login for shortcuts. Optional Google-connected tools will ask for Google permission if you use them.
 
 This is a time-boxed pilot, not a mandate to change how you work. If something is in the way, tell [champion] by [midpoint date]. We will decide whether to keep it on [go/no-go date] against written criteria, not vibes.
 

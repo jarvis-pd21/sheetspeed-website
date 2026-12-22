@@ -21,7 +21,7 @@ If we do nothing, we continue to pay the hard costs above and keep the current w
 
 ## 3. The solution (two sentences)
 
-SheetSpeed is a Chrome extension that adds Excel, Word and PowerPoint Alt shortcuts to Google Sheets, Docs and Slides. Spreadsheet content is not sent to a SheetSpeed server; Core works without connecting Google, and optional Google-connected tools call Google APIs from the browser only after a user consents.
+SheetSpeed is a Chrome extension that adds Excel, Word and PowerPoint Alt shortcuts to Google Sheets, Docs and Slides. Spreadsheet content is not sent to a SheetSpeed server; SheetSpeed works without connecting Google, and optional Google-connected tools call Google APIs from the browser only after a user consents.
 
 ## 4. Financial case — assumptions on the page
 

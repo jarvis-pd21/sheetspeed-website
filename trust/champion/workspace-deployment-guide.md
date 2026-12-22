@@ -95,7 +95,7 @@ Force-install grants the required Chrome permissions (`storage`, `activeTab`, `i
 
 ## 5. Trust the OAuth app (optional Google-connected tools only)
 
-Core shortcuts do **not** need this. Do it if the pilot will use optional Google-connected tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).
+Shortcuts do **not** need this. Do it if the pilot will use optional Google-connected tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).
 
 **Client ID:** `289674995985-nel531mer5peurv6dt7e156tl79pj25p.apps.googleusercontent.com`
 
@@ -124,8 +124,8 @@ Do **not** change organization sharing policies for Refresh from Sheets. Chrome 
 On a **non-confidential** test spreadsheet, in a managed Chrome profile:
 
 - [ ] Extension ID in `chrome://extensions` is `ljlmgielacploapelnjhodicgbjipcaa`.
-- [ ] A Core shortcut works without connecting Google (for example an Alt sequence or command search).
-- [ ] Denying the Google consent screen leaves Core working and optional Google-connected tools blocked.
+- [ ] A shortcut works without connecting Google (for example an Alt sequence or command search).
+- [ ] Denying the Google consent screen leaves shortcuts working and optional Google-connected tools blocked.
 - [ ] After consent, one optional Google-connected tool works on the test sheet, then Disconnect and revoke at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 - [ ] If Refresh from Sheets is in scope, a tester must opt in, then test it once and confirm the updated PNG is copied or downloaded on the device and is not uploaded to Google Drive. If it is out of scope, set `slidesLinkShare` to `false` and confirm the command cannot be turned on.
 - [ ] If you set a managed policy, open `chrome://policy` and confirm the SheetSpeed keys.

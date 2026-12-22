@@ -25,7 +25,7 @@
 
 ## Written questions for week two and week four
 
-Week two: Is install complete for the named group? Who has tried Core shortcuts, and who has (or has not) connected Google? Any security questions still open?
+Week two: Is install complete for the named group? Who has tried shortcuts, and who has (or has not) connected Google? Any security questions still open?
 
 Week four / go/no-go: Did we meet the written criteria? Roll out, stay as optional, or uninstall? Do we have a rollout decision drafted?
 

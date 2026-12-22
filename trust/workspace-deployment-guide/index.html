@@ -180,7 +180,7 @@ a { color:#1a1a1a; }
 }</pre>
 <p>Force-install grants the required Chrome permissions (<code>storage</code>, <code>activeTab</code>, <code>identity</code>). It does not grant the optional Google API hosts. Those are still requested when a tool needs them, unless <code>googleApiTools</code> is <code>false</code>. After you save a policy, open <code>chrome://policy</code> on a test device and reload policies. Add <code>"toolbar_pin": "force_pinned"</code> to the <code>ExtensionSettings</code> block only if you want the icon pinned on managed Windows, Mac or Linux browsers.</p>
 <h2>5. Trust the OAuth app (optional Google-connected tools only)</h2>
-<p>Core shortcuts do <strong>not</strong> need this. Do it if the pilot will use optional Google-connected tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).</p>
+<p>Shortcuts do <strong>not</strong> need this. Do it if the pilot will use optional Google-connected tools (trace dependents, goal seek, what-if, freeze, auto-color, format cycles, Paste Exact, image export, or Refresh from Sheets).</p>
 <p><strong>Client ID:</strong> <code>289674995985-nel531mer5peurv6dt7e156tl79pj25p.apps.googleusercontent.com</code></p>
 <p><strong>Scopes to allow, and no others:</strong></p>
 <ul>
@@ -203,8 +203,8 @@ a { color:#1a1a1a; }
 <p>On a <strong>non-confidential</strong> test spreadsheet, in a managed Chrome profile:</p>
 <ul>
 <li>[ ] Extension ID in <code>chrome://extensions</code> is <code>ljlmgielacploapelnjhodicgbjipcaa</code>.</li>
-<li>[ ] A Core shortcut works without connecting Google (for example an Alt sequence or command search).</li>
-<li>[ ] Denying the Google consent screen leaves Core working and optional Google-connected tools blocked.</li>
+<li>[ ] A shortcut works without connecting Google (for example an Alt sequence or command search).</li>
+<li>[ ] Denying the Google consent screen leaves shortcuts working and optional Google-connected tools blocked.</li>
 <li>[ ] After consent, one optional Google-connected tool works on the test sheet, then Disconnect and revoke at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 <li>[ ] If Refresh from Sheets is in scope, a tester must opt in, then test it once and confirm the updated PNG is copied or downloaded on the device and is not uploaded to Google Drive. If it is out of scope, set <code>slidesLinkShare</code> to <code>false</code> and confirm the command cannot be turned on.</li>
 <li>[ ] If you set a managed policy, open <code>chrome://policy</code> and confirm the SheetSpeed keys.</li>

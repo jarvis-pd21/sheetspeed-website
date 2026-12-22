@@ -24,7 +24,7 @@ SheetSpeed focuses on:
 
 - Excel, Word and PowerPoint Alt shortcuts with on-screen key tips on Google Sheets, Docs and Slides: 500+ commands, 140+ Docs shortcuts
 - Visible-formula **trace precedents** navigation, plus Paste Exact, goal seek and Refresh from Sheets included (free)
-- Core is free on the Chrome Web Store and needs no Google sign-in. SheetSpeed is free; Chrome extension 0.4.9 uses optional Google sign-in for those tools. Required permissions are storage, activeTab and identity. Optional hosts are sheets.googleapis.com and slides.googleapis.com, requested only when a user explicitly enables optional Google-connected tools. Google Drive host permissions have been removed. Nothing connects until you approve
+- SheetSpeed is free on the Chrome Web Store and needs no Google sign-in. SheetSpeed is free; Chrome extension 0.4.9 uses optional Google sign-in for those tools. Required permissions are storage, activeTab and identity. Optional hosts are sheets.googleapis.com and slides.googleapis.com, requested only when a user explicitly enables optional Google-connected tools. Google Drive host permissions have been removed. Nothing connects until you approve
 - PowerPoint-shaped shortcuts for Google Slides in the same product family
 
 It does **not** claim feature-for-feature parity with every competitor. Compare live Store listings before you choose.

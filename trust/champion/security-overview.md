@@ -9,7 +9,7 @@ We do **not** have a SOC 2 report. We also do not have ISO 27001, a third-party 
 ## Compensating controls we actually have
 
 - **Spreadsheet, Doc and Slide content never reaches a SheetSpeed server.** Dressler Labs does not receive the user’s Google access token. That is the main control.
-- **Core needs no Google API access.** Shortcuts and key tips run on the open Google page in the browser.
+- **Shortcuts need no Google API access.** Shortcuts and key tips run on the open Google page in the browser.
 - **Optional Google-connected tools, after user consent, call Google APIs from the browser only** (`sheets.googleapis.com`, and `slides.googleapis.com` for Refresh from Sheets). Google Drive host permissions have been removed. Chrome holds the OAuth token.
 - **No `<all_urls>`.** Content scripts are limited to Google Sheets, Docs and Slides document and create URLs. The Store package does not include remote code and does not include page-content analytics.
 - **Manifest V3** with `script-src 'self'` in the extension CSP.
