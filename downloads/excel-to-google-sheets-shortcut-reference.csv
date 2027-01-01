@@ -1,0 +1,13 @@
+Excel action,Excel Windows keys,Native Google Sheets keys,SheetSpeed Windows keys,SheetSpeed Mac keys
+Paste values only,"Alt, E, S, V",Ctrl+Shift+V,"Alt, E, S, V","Option, E, S, V"
+Paste formulas,"Alt, E, S, F",Edit → Paste special → Paste formula only,"Alt, E, S, F","Option, E, S, F"
+Paste formatting,"Alt, E, S, T",Ctrl+Alt+V; or Edit → Paste special → Paste format only,"Alt, E, S, T","Option, E, S, T"
+Paste transposed,"Alt, E, S, then Transpose",Edit → Paste special → Paste transposed,"Alt, E, S, E","Option, E, S, E"
+Top border,"Alt, H, B, P",Alt+Shift+1,"Alt, H, B, P","Option, H, B, P"
+Bottom border,"Alt, H, B, O",Alt+Shift+3,"Alt, H, B, O","Option, H, B, O"
+Align center,"Alt, H, A, C",Ctrl+Shift+E,"Alt, H, A, C","Option, H, A, C"
+Toggle filter,Ctrl+Shift+L,Data → Create a filter,Ctrl+Shift+L,Control+Shift+L
+Trace precedents,Ctrl+Shift+[; Formulas → Trace Precedents,No direct shortcut,Ctrl+Shift+[ (Ctrl+[ also works),Control+Shift+[ (Control+[ also works)
+Trace dependents,Ctrl+]; Formulas → Trace Dependents,No direct shortcut,Ctrl+Shift+] (Ctrl+] also works),Control+Shift+] (Control+] also works)
+Goal seek,"Alt, A, W, G",No built-in equivalent,"Alt, A, W, G","Option, A, W, G"
+What-if data table,"Alt, A, W, T",No built-in equivalent,"Alt, A, W, T","Option, A, W, T"
